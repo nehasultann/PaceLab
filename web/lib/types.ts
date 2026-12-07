@@ -16,6 +16,7 @@ export type DriverInfo = {
   team: string | null;
   color: string;
   fastest_lap: number | null;
+  position?: number | null;
   stops?: { lap: number; stop: number | null; lane: number | null }[];
   laps: LapInfo[];
 };

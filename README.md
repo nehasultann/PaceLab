@@ -4,7 +4,19 @@
 
 **Find the real race pace in Formula 1.**
 
-Pace Lab has three modes:
+The app opens on a **season overview** (`/`), and the **Race Pace Lab** (`/lab`) is one click away.
+
+**Season overview** (any season from 2023):
+
+- **Standings:** champion cards, then the drivers' and constructors' championships with wins, podiums and poles.
+- **Records:** most wins, pole positions, podiums, fastest laps and sprint wins.
+- **Races:** one card per round with the winner, pole, fastest lap, sprint winner and biggest climber. Each card opens that race in the lab.
+- **Next-year calendar:** countdowns to testing and the first race, sprint weekends, and every session in your local time.
+- **Regulations:** what the 2026 rules changed, plus the measured effect: pole laps and qualifying top speeds per circuit, 2025 against 2026, with wet sessions excluded.
+
+"Biggest climber" is the driver who gained the most places from qualifying to the finish. It is not F1's Driver of the Day, which is a fan vote and is not published as open data.
+
+The Race Pace Lab has three modes:
 
 - **Head to head:** replay any two laps from a session on the track map and in 3D, with telemetry, a corner-by-corner breakdown of where time was won and lost, a timing tower, tyre strategy, a grid battle of up to six cars, and team radio placed on the lap it was sent (transcribed with Whisper and tagged by type).
 - **Regulation ghost:** race the same circuit across two seasons, for example 2025 against 2026, to see what a rule change did on track.
@@ -90,7 +102,9 @@ Links are shareable, e.g. `?mode=era&ya=2025&yb=2026&c=10&ss=Qualifying&a=NOR&b=
 
 ## Layout
 
-The page is split into views (tabs) that share the current selection and playback:
+In the lab, the two drivers default to the official classification: the race winner against the runner-up, or pole against P2 in qualifying. Quick picks switch to a driver's team-mate.
+
+The lab is split into views (tabs) that share the current selection and playback:
 
 | View | Contents |
 |---|---|
@@ -194,6 +208,8 @@ The first radio decode downloads the Whisper `base.en` model (about 140 MB).
 ## Data and credits
 
 - Timing, telemetry, weather and team radio come from [OpenF1](https://openf1.org), and circuit corner positions from the MultiViewer API. Responses are cached locally in `backend/cache/`, which is not committed.
+- Driver photos come from Wikimedia Commons, and only freely licensed images are used (CC BY, CC BY-SA, CC0 or public domain). Authors and licences are listed under "Photo credits" on the overview page. If no free photo exists, the driver's initials are shown instead.
+- Season overviews, photos and the regulation comparison are precomputed by `scripts/build_overview.py` and `scripts/regulations.py` into `backend/results/`.
 - Team liveries and helmets in the 3D view are original designs in team colours, not the official artwork, and no logos are used.
 - Pace Lab is an unofficial project and is not associated with Formula 1 or any team.
 

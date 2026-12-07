@@ -1,0 +1,186 @@
+{
+ "from": 2025,
+ "to": 2026,
+ "circuits": [
+  {
+   "circuit": "Mexico City",
+   "name": "Mexico City Grand Prix",
+   "pole_old": 75.586,
+   "pole_new": 76.514,
+   "diff_s": 0.928,
+   "diff_pct": 1.23,
+   "speed_old": 352.0,
+   "speed_new": 351.0
+  },
+  {
+   "circuit": "Shanghai",
+   "name": "Chinese Grand Prix",
+   "pole_old": 90.641,
+   "pole_new": 92.064,
+   "diff_s": 1.423,
+   "diff_pct": 1.57,
+   "speed_old": 339.0,
+   "speed_new": 322.0
+  },
+  {
+   "circuit": "Austin",
+   "name": "United States Grand Prix",
+   "pole_old": 92.51,
+   "pole_new": 94.035,
+   "diff_s": 1.525,
+   "diff_pct": 1.65,
+   "speed_old": 329.0,
+   "speed_new": 341.0
+  },
+  {
+   "circuit": "Miami",
+   "name": "Miami Grand Prix",
+   "pole_old": 86.204,
+   "pole_new": 87.798,
+   "diff_s": 1.594,
+   "diff_pct": 1.85,
+   "speed_old": 343.0,
+   "speed_new": 327.0
+  },
+  {
+   "circuit": "Suzuka",
+   "name": "Japanese Grand Prix",
+   "pole_old": 86.983,
+   "pole_new": 88.778,
+   "diff_s": 1.795,
+   "diff_pct": 2.06,
+   "speed_old": 299.0,
+   "speed_new": 291.0
+  },
+  {
+   "circuit": "Monte Carlo",
+   "name": "Monaco Grand Prix",
+   "pole_old": 69.954,
+   "pole_new": 72.051,
+   "diff_s": 2.097,
+   "diff_pct": 3.0,
+   "speed_old": 282.0,
+   "speed_new": 285.0
+  },
+  {
+   "circuit": "Spielberg",
+   "name": "Austrian Grand Prix",
+   "pole_old": 63.971,
+   "pole_new": 66.113,
+   "diff_s": 2.142,
+   "diff_pct": 3.35,
+   "speed_old": 322.0,
+   "speed_new": 323.0
+  },
+  {
+   "circuit": "Singapore",
+   "name": "Singapore Grand Prix",
+   "pole_old": 89.158,
+   "pole_new": 91.373,
+   "diff_s": 2.215,
+   "diff_pct": 2.48,
+   "speed_old": 305.0,
+   "speed_new": 305.0
+  },
+  {
+   "circuit": "Lusail",
+   "name": "Qatar Grand Prix",
+   "pole_old": 79.387,
+   "pole_new": 81.695,
+   "diff_s": 2.308,
+   "diff_pct": 2.91,
+   "speed_old": 328.0,
+   "speed_new": 338.0
+  },
+  {
+   "circuit": "Hungaroring",
+   "name": "Hungarian Grand Prix",
+   "pole_old": 74.89,
+   "pole_new": 77.207,
+   "diff_s": 2.317,
+   "diff_pct": 3.09,
+   "speed_old": 314.0,
+   "speed_new": 336.0
+  },
+  {
+   "circuit": "Monza",
+   "name": "Italian Grand Prix",
+   "pole_old": 78.792,
+   "pole_new": 81.786,
+   "diff_s": 2.994,
+   "diff_pct": 3.8,
+   "speed_old": 355.0,
+   "speed_new": 338.0
+  },
+  {
+   "circuit": "Catalunya",
+   "name": "Barcelona Grand Prix",
+   "pole_old": 71.546,
+   "pole_new": 74.679,
+   "diff_s": 3.133,
+   "diff_pct": 4.38,
+   "speed_old": 330.0,
+   "speed_new": 340.0
+  },
+  {
+   "circuit": "Silverstone",
+   "name": "British Grand Prix",
+   "pole_old": 84.892,
+   "pole_new": 88.111,
+   "diff_s": 3.219,
+   "diff_pct": 3.79,
+   "speed_old": 328.0,
+   "speed_new": 317.0
+  },
+  {
+   "circuit": "Melbourne",
+   "name": "Australian Grand Prix",
+   "pole_old": 75.096,
+   "pole_new": 78.518,
+   "diff_s": 3.422,
+   "diff_pct": 4.56,
+   "speed_old": 332.0,
+   "speed_new": 315.0
+  },
+  {
+   "circuit": "Spa-Francorchamps",
+   "name": "Belgian Grand Prix",
+   "pole_old": 100.562,
+   "pole_new": 104.361,
+   "diff_s": 3.799,
+   "diff_pct": 3.78,
+   "speed_old": 319.0,
+   "speed_new": 315.0
+  }
+ ],
+ "excluded_wet": [
+  {
+   "circuit": "Montreal",
+   "wet_in": [
+    2026
+   ]
+  },
+  {
+   "circuit": "Zandvoort",
+   "wet_in": [
+    2026
+   ]
+  },
+  {
+   "circuit": "Interlagos",
+   "wet_in": [
+    2026
+   ]
+  },
+  {
+   "circuit": "Las Vegas",
+   "wet_in": [
+    2025
+   ]
+  }
+ ],
+ "avg_diff_s": 2.327,
+ "avg_diff_pct": 2.9,
+ "slower_count": 15,
+ "avg_speed_change": -2.2
+}

@@ -13,7 +13,7 @@ from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
-from . import f1data, pace_weekend, radio
+from . import f1data, overview, pace_weekend, radio
 from .openf1 import ROOT
 
 logging.basicConfig(level=logging.INFO)
@@ -158,3 +158,35 @@ async def pace_prediction(meeting_key: int):
         pace_weekend.predict, weekend, cfg["fuel_s_per_lap"], cfg["quali_weight"], cfg["tolerance"], True,
         cfg["min_laps"], cfg["driver_ridge"], cfg["practice_weight"],
     )
+
+
+# ---------------------------------------------------------------- season overview
+
+
+@app.get("/api/overview/{year}")
+async def season_overview(year: int):
+    """Standings, records and race-by-race results for a season."""
+    return await _call(overview.season_overview, year)
+
+
+@app.get("/api/calendar/{year}")
+async def calendar(year: int):
+    """A season's calendar with every session."""
+    return await _call(overview.calendar, year)
+
+
+@app.get("/api/photos")
+async def photos(names: str):
+    """Freely licensed driver photos from Wikimedia Commons, with credits (comma-separated names)."""
+    return await _call(overview.photos, [n.strip() for n in names.split(",") if n.strip()][:40])
+
+
+@app.get("/api/regulations")
+async def regulations():
+    """Measured effect of the latest regulation change (pole times and top speeds per circuit)."""
+    import json
+
+    path = ROOT / "results" / "regulations.json"
+    if not path.exists():
+        raise HTTPException(status_code=404, detail="Not computed yet (scripts/regulations.py).")
+    return json.loads(path.read_text())

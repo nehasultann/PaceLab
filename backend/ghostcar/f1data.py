@@ -139,6 +139,13 @@ def session_summary(session_key: int) -> dict:
     laps = _laps(session_key)
     stints = pd.DataFrame(openf1("stints", session_key=session_key))
     stops = _pit_stops(session_key)
+    # official classification (finishing order, or qualifying / practice order)
+    position = {}
+    for r in openf1("session_result", session_key=session_key):
+        try:
+            position[int(r["driver_number"])] = int(r["position"])
+        except (TypeError, ValueError, KeyError):
+            pass  # DNFs and other non-numeric codes have no position
 
     out = []
     for d in drivers:
@@ -157,6 +164,7 @@ def session_summary(session_key: int) -> dict:
                 "color": f"#{d.get('team_colour') or '888888'}",
                 "fastest_lap": None if fastest is None else int(fastest.lap_number),
                 "stops": stops.get(num, []),
+                "position": position.get(num),
                 "laps": [
                     {
                         "lap": int(l.lap_number),
@@ -169,7 +177,9 @@ def session_summary(session_key: int) -> dict:
                 ],
             }
         )
-    out.sort(key=lambda d: min((l["time"] for l in d["laps"]), default=1e9))
+    # classified order first (so the default comparison is winner vs runner-up, or pole vs P2),
+    # then anyone unclassified by their fastest lap
+    out.sort(key=lambda d: (d["position"] is None, d["position"] or 0, min((l["time"] for l in d["laps"]), default=1e9)))
     return {
         "session_key": session_key,
         "event": info.get("circuit_short_name"),

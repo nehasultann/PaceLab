@@ -1,0 +1,1338 @@
+{
+ "year": 2025,
+ "races_done": 24,
+ "races_total": 24,
+ "complete": true,
+ "drivers": [
+  {
+   "number": 4,
+   "code": "NOR",
+   "name": "Lando Norris",
+   "team": "McLaren",
+   "color": "#F47600",
+   "position": 1,
+   "points": 423.0,
+   "wins": 7,
+   "podiums": 18,
+   "poles": 7,
+   "sprint_wins": 2,
+   "fastest_laps": 5,
+   "dnfs": 2
+  },
+  {
+   "number": 1,
+   "code": "VER",
+   "name": "Max Verstappen",
+   "team": "Red Bull Racing",
+   "color": "#4781D7",
+   "position": 2,
+   "points": 421.0,
+   "wins": 8,
+   "podiums": 15,
+   "poles": 8,
+   "sprint_wins": 2,
+   "fastest_laps": 3,
+   "dnfs": 1
+  },
+  {
+   "number": 81,
+   "code": "PIA",
+   "name": "Oscar Piastri",
+   "team": "McLaren",
+   "color": "#F47600",
+   "position": 3,
+   "points": 410.0,
+   "wins": 7,
+   "podiums": 16,
+   "poles": 6,
+   "sprint_wins": 1,
+   "fastest_laps": 6,
+   "dnfs": 1
+  },
+  {
+   "number": 63,
+   "code": "RUS",
+   "name": "George Russell",
+   "team": "Mercedes",
+   "color": "#00D7B6",
+   "position": 4,
+   "points": 319.0,
+   "wins": 2,
+   "podiums": 9,
+   "poles": 2,
+   "sprint_wins": 0,
+   "fastest_laps": 3,
+   "dnfs": 0
+  },
+  {
+   "number": 16,
+   "code": "LEC",
+   "name": "Charles Leclerc",
+   "team": "Ferrari",
+   "color": "#ED1131",
+   "position": 5,
+   "points": 242.0,
+   "wins": 0,
+   "podiums": 7,
+   "poles": 1,
+   "sprint_wins": 0,
+   "fastest_laps": 1,
+   "dnfs": 2
+  },
+  {
+   "number": 44,
+   "code": "HAM",
+   "name": "Lewis Hamilton",
+   "team": "Ferrari",
+   "color": "#ED1131",
+   "position": 6,
+   "points": 156.0,
+   "wins": 0,
+   "podiums": 0,
+   "poles": 0,
+   "sprint_wins": 1,
+   "fastest_laps": 2,
+   "dnfs": 2
+  },
+  {
+   "number": 12,
+   "code": "ANT",
+   "name": "Kimi Antonelli",
+   "team": "Mercedes",
+   "color": "#00D7B6",
+   "position": 7,
+   "points": 150.0,
+   "wins": 0,
+   "podiums": 3,
+   "poles": 0,
+   "sprint_wins": 0,
+   "fastest_laps": 3,
+   "dnfs": 4
+  },
+  {
+   "number": 23,
+   "code": "ALB",
+   "name": "Alexander Albon",
+   "team": "Williams",
+   "color": "#1868DB",
+   "position": 8,
+   "points": 73.0,
+   "wins": 0,
+   "podiums": 0,
+   "poles": 0,
+   "sprint_wins": 0,
+   "fastest_laps": 1,
+   "dnfs": 4
+  },
+  {
+   "number": 55,
+   "code": "SAI",
+   "name": "Carlos Sainz",
+   "team": "Williams",
+   "color": "#1868DB",
+   "position": 9,
+   "points": 64.0,
+   "wins": 0,
+   "podiums": 2,
+   "poles": 0,
+   "sprint_wins": 0,
+   "fastest_laps": 0,
+   "dnfs": 4
+  },
+  {
+   "number": 14,
+   "code": "ALO",
+   "name": "Fernando Alonso",
+   "team": "Aston Martin",
+   "color": "#229971",
+   "position": 10,
+   "points": 56.0,
+   "wins": 0,
+   "podiums": 0,
+   "poles": 0,
+   "sprint_wins": 0,
+   "fastest_laps": 0,
+   "dnfs": 5
+  },
+  {
+   "number": 27,
+   "code": "HUL",
+   "name": "Nico Hulkenberg",
+   "team": "Kick Sauber",
+   "color": "#01C00E",
+   "position": 11,
+   "points": 51.0,
+   "wins": 0,
+   "podiums": 1,
+   "poles": 0,
+   "sprint_wins": 0,
+   "fastest_laps": 0,
+   "dnfs": 2
+  },
+  {
+   "number": 6,
+   "code": "HAD",
+   "name": "Isack Hadjar",
+   "team": "Racing Bulls",
+   "color": "#6C98FF",
+   "position": 12,
+   "points": 51.0,
+   "wins": 0,
+   "podiums": 1,
+   "poles": 0,
+   "sprint_wins": 0,
+   "fastest_laps": 0,
+   "dnfs": 2
+  },
+  {
+   "number": 87,
+   "code": "BEA",
+   "name": "Oliver Bearman",
+   "team": "Haas F1 Team",
+   "color": "#9C9FA2",
+   "position": 13,
+   "points": 41.0,
+   "wins": 0,
+   "podiums": 0,
+   "poles": 0,
+   "sprint_wins": 0,
+   "fastest_laps": 0,
+   "dnfs": 3
+  },
+  {
+   "number": 30,
+   "code": "LAW",
+   "name": "Liam Lawson",
+   "team": "Racing Bulls",
+   "color": "#6C98FF",
+   "position": 14,
+   "points": 38.0,
+   "wins": 0,
+   "podiums": 0,
+   "poles": 0,
+   "sprint_wins": 0,
+   "fastest_laps": 0,
+   "dnfs": 5
+  },
+  {
+   "number": 31,
+   "code": "OCO",
+   "name": "Esteban Ocon",
+   "team": "Haas F1 Team",
+   "color": "#9C9FA2",
+   "position": 15,
+   "points": 38.0,
+   "wins": 0,
+   "podiums": 0,
+   "poles": 0,
+   "sprint_wins": 0,
+   "fastest_laps": 0,
+   "dnfs": 1
+  },
+  {
+   "number": 18,
+   "code": "STR",
+   "name": "Lance Stroll",
+   "team": "Aston Martin",
+   "color": "#229971",
+   "position": 16,
+   "points": 33.0,
+   "wins": 0,
+   "podiums": 0,
+   "poles": 0,
+   "sprint_wins": 0,
+   "fastest_laps": 0,
+   "dnfs": 2
+  },
+  {
+   "number": 22,
+   "code": "TSU",
+   "name": "Yuki Tsunoda",
+   "team": "Red Bull Racing",
+   "color": "#4781D7",
+   "position": 17,
+   "points": 33.0,
+   "wins": 0,
+   "podiums": 0,
+   "poles": 0,
+   "sprint_wins": 0,
+   "fastest_laps": 0,
+   "dnfs": 1
+  },
+  {
+   "number": 10,
+   "code": "GAS",
+   "name": "Pierre Gasly",
+   "team": "Alpine",
+   "color": "#00A1E8",
+   "position": 18,
+   "points": 22.0,
+   "wins": 0,
+   "podiums": 0,
+   "poles": 0,
+   "sprint_wins": 0,
+   "fastest_laps": 0,
+   "dnfs": 2
+  },
+  {
+   "number": 5,
+   "code": "BOR",
+   "name": "Gabriel Bortoleto",
+   "team": "Kick Sauber",
+   "color": "#01C00E",
+   "position": 19,
+   "points": 19.0,
+   "wins": 0,
+   "podiums": 0,
+   "poles": 0,
+   "sprint_wins": 0,
+   "fastest_laps": 0,
+   "dnfs": 5
+  },
+  {
+   "number": 43,
+   "code": "COL",
+   "name": "Franco Colapinto",
+   "team": "Alpine",
+   "color": "#00A1E8",
+   "position": 20,
+   "points": 0.0,
+   "wins": 0,
+   "podiums": 0,
+   "poles": 0,
+   "sprint_wins": 0,
+   "fastest_laps": 0,
+   "dnfs": 0
+  },
+  {
+   "number": 7,
+   "code": "DOO",
+   "name": "Jack Doohan",
+   "team": "Alpine",
+   "color": "#0093CC",
+   "position": 21,
+   "points": 0.0,
+   "wins": 0,
+   "podiums": 0,
+   "poles": 0,
+   "sprint_wins": 0,
+   "fastest_laps": 0,
+   "dnfs": 2
+  }
+ ],
+ "teams": [
+  {
+   "team": "McLaren",
+   "color": "#F47600",
+   "position": 1,
+   "points": 833.0,
+   "wins": 14,
+   "podiums": 34,
+   "poles": 13
+  },
+  {
+   "team": "Mercedes",
+   "color": "#00D7B6",
+   "position": 2,
+   "points": 469.0,
+   "wins": 2,
+   "podiums": 12,
+   "poles": 2
+  },
+  {
+   "team": "Red Bull Racing",
+   "color": "#4781D7",
+   "position": 3,
+   "points": 451.0,
+   "wins": 8,
+   "podiums": 15,
+   "poles": 8
+  },
+  {
+   "team": "Ferrari",
+   "color": "#ED1131",
+   "position": 4,
+   "points": 398.0,
+   "wins": 0,
+   "podiums": 7,
+   "poles": 1
+  },
+  {
+   "team": "Williams",
+   "color": "#1868DB",
+   "position": 5,
+   "points": 137.0,
+   "wins": 0,
+   "podiums": 2,
+   "poles": 0
+  },
+  {
+   "team": "Racing Bulls",
+   "color": "#6C98FF",
+   "position": 6,
+   "points": 92.0,
+   "wins": 0,
+   "podiums": 1,
+   "poles": 0
+  },
+  {
+   "team": "Aston Martin",
+   "color": "#229971",
+   "position": 7,
+   "points": 89.0,
+   "wins": 0,
+   "podiums": 0,
+   "poles": 0
+  },
+  {
+   "team": "Haas F1 Team",
+   "color": "#9C9FA2",
+   "position": 8,
+   "points": 79.0,
+   "wins": 0,
+   "podiums": 0,
+   "poles": 0
+  },
+  {
+   "team": "Kick Sauber",
+   "color": "#01C00E",
+   "position": 9,
+   "points": 70.0,
+   "wins": 0,
+   "podiums": 1,
+   "poles": 0
+  },
+  {
+   "team": "Alpine",
+   "color": "#00A1E8",
+   "position": 10,
+   "points": 22.0,
+   "wins": 0,
+   "podiums": 0,
+   "poles": 0
+  }
+ ],
+ "records": {
+  "wins": [
+   {
+    "number": 1,
+    "code": "VER",
+    "name": "Max Verstappen",
+    "team": "Red Bull Racing",
+    "color": "#4781D7",
+    "value": 8
+   },
+   {
+    "number": 4,
+    "code": "NOR",
+    "name": "Lando Norris",
+    "team": "McLaren",
+    "color": "#F47600",
+    "value": 7
+   },
+   {
+    "number": 81,
+    "code": "PIA",
+    "name": "Oscar Piastri",
+    "team": "McLaren",
+    "color": "#F47600",
+    "value": 7
+   },
+   {
+    "number": 63,
+    "code": "RUS",
+    "name": "George Russell",
+    "team": "Mercedes",
+    "color": "#00D7B6",
+    "value": 2
+   }
+  ],
+  "poles": [
+   {
+    "number": 1,
+    "code": "VER",
+    "name": "Max Verstappen",
+    "team": "Red Bull Racing",
+    "color": "#4781D7",
+    "value": 8
+   },
+   {
+    "number": 4,
+    "code": "NOR",
+    "name": "Lando Norris",
+    "team": "McLaren",
+    "color": "#F47600",
+    "value": 7
+   },
+   {
+    "number": 81,
+    "code": "PIA",
+    "name": "Oscar Piastri",
+    "team": "McLaren",
+    "color": "#F47600",
+    "value": 6
+   },
+   {
+    "number": 63,
+    "code": "RUS",
+    "name": "George Russell",
+    "team": "Mercedes",
+    "color": "#00D7B6",
+    "value": 2
+   },
+   {
+    "number": 16,
+    "code": "LEC",
+    "name": "Charles Leclerc",
+    "team": "Ferrari",
+    "color": "#ED1131",
+    "value": 1
+   }
+  ],
+  "podiums": [
+   {
+    "number": 4,
+    "code": "NOR",
+    "name": "Lando Norris",
+    "team": "McLaren",
+    "color": "#F47600",
+    "value": 18
+   },
+   {
+    "number": 81,
+    "code": "PIA",
+    "name": "Oscar Piastri",
+    "team": "McLaren",
+    "color": "#F47600",
+    "value": 16
+   },
+   {
+    "number": 1,
+    "code": "VER",
+    "name": "Max Verstappen",
+    "team": "Red Bull Racing",
+    "color": "#4781D7",
+    "value": 15
+   },
+   {
+    "number": 63,
+    "code": "RUS",
+    "name": "George Russell",
+    "team": "Mercedes",
+    "color": "#00D7B6",
+    "value": 9
+   },
+   {
+    "number": 16,
+    "code": "LEC",
+    "name": "Charles Leclerc",
+    "team": "Ferrari",
+    "color": "#ED1131",
+    "value": 7
+   }
+  ],
+  "fastest_laps": [
+   {
+    "number": 81,
+    "code": "PIA",
+    "name": "Oscar Piastri",
+    "team": "McLaren",
+    "color": "#F47600",
+    "value": 6
+   },
+   {
+    "number": 4,
+    "code": "NOR",
+    "name": "Lando Norris",
+    "team": "McLaren",
+    "color": "#F47600",
+    "value": 5
+   },
+   {
+    "number": 1,
+    "code": "VER",
+    "name": "Max Verstappen",
+    "team": "Red Bull Racing",
+    "color": "#4781D7",
+    "value": 3
+   },
+   {
+    "number": 63,
+    "code": "RUS",
+    "name": "George Russell",
+    "team": "Mercedes",
+    "color": "#00D7B6",
+    "value": 3
+   },
+   {
+    "number": 12,
+    "code": "ANT",
+    "name": "Kimi Antonelli",
+    "team": "Mercedes",
+    "color": "#00D7B6",
+    "value": 3
+   }
+  ],
+  "sprint_wins": [
+   {
+    "number": 4,
+    "code": "NOR",
+    "name": "Lando Norris",
+    "team": "McLaren",
+    "color": "#F47600",
+    "value": 2
+   },
+   {
+    "number": 1,
+    "code": "VER",
+    "name": "Max Verstappen",
+    "team": "Red Bull Racing",
+    "color": "#4781D7",
+    "value": 2
+   },
+   {
+    "number": 81,
+    "code": "PIA",
+    "name": "Oscar Piastri",
+    "team": "McLaren",
+    "color": "#F47600",
+    "value": 1
+   },
+   {
+    "number": 44,
+    "code": "HAM",
+    "name": "Lewis Hamilton",
+    "team": "Ferrari",
+    "color": "#ED1131",
+    "value": 1
+   }
+  ]
+ },
+ "races": [
+  {
+   "round": 1,
+   "meeting_key": 1254,
+   "session_key": 9693,
+   "name": "Australian Grand Prix",
+   "circuit": "Melbourne",
+   "country": "Australia",
+   "date": "2025-03-16",
+   "sprint": false,
+   "winner": 4,
+   "pole": 4,
+   "fastest_lap": {
+    "driver": 4,
+    "time": 82.167,
+    "lap": 43
+   },
+   "climber": {
+    "driver": 12,
+    "from": 16,
+    "to": 4,
+    "gained": 12
+   },
+   "sprint_winner": null
+  },
+  {
+   "round": 2,
+   "meeting_key": 1255,
+   "session_key": 9998,
+   "name": "Chinese Grand Prix",
+   "circuit": "Shanghai",
+   "country": "China",
+   "date": "2025-03-23",
+   "sprint": true,
+   "winner": 81,
+   "pole": 81,
+   "fastest_lap": {
+    "driver": 44,
+    "time": 95.069,
+    "lap": 41
+   },
+   "climber": {
+    "driver": 87,
+    "from": 17,
+    "to": 8,
+    "gained": 9
+   },
+   "sprint_winner": 44
+  },
+  {
+   "round": 3,
+   "meeting_key": 1256,
+   "session_key": 10006,
+   "name": "Japanese Grand Prix",
+   "circuit": "Suzuka",
+   "country": "Japan",
+   "date": "2025-04-06",
+   "sprint": false,
+   "winner": 1,
+   "pole": 1,
+   "fastest_lap": {
+    "driver": 12,
+    "time": 90.965,
+    "lap": 50
+   },
+   "climber": {
+    "driver": 7,
+    "from": 19,
+    "to": 15,
+    "gained": 4
+   },
+   "sprint_winner": null
+  },
+  {
+   "round": 4,
+   "meeting_key": 1257,
+   "session_key": 10014,
+   "name": "Bahrain Grand Prix",
+   "circuit": "Sakhir",
+   "country": "Bahrain",
+   "date": "2025-04-13",
+   "sprint": false,
+   "winner": 81,
+   "pole": 81,
+   "fastest_lap": {
+    "driver": 81,
+    "time": 95.14,
+    "lap": 36
+   },
+   "climber": {
+    "driver": 87,
+    "from": 20,
+    "to": 10,
+    "gained": 10
+   },
+   "sprint_winner": null
+  },
+  {
+   "round": 5,
+   "meeting_key": 1258,
+   "session_key": 10022,
+   "name": "Saudi Arabian Grand Prix",
+   "circuit": "Jeddah",
+   "country": "Saudi Arabia",
+   "date": "2025-04-20",
+   "sprint": false,
+   "winner": 81,
+   "pole": 1,
+   "fastest_lap": {
+    "driver": 4,
+    "time": 91.778,
+    "lap": 41
+   },
+   "climber": {
+    "driver": 4,
+    "from": 10,
+    "to": 4,
+    "gained": 6
+   },
+   "sprint_winner": null
+  },
+  {
+   "round": 6,
+   "meeting_key": 1259,
+   "session_key": 10033,
+   "name": "Miami Grand Prix",
+   "circuit": "Miami",
+   "country": "United States",
+   "date": "2025-05-04",
+   "sprint": true,
+   "winner": 81,
+   "pole": 1,
+   "fastest_lap": {
+    "driver": 4,
+    "time": 89.746,
+    "lap": 36
+   },
+   "climber": {
+    "driver": 10,
+    "from": 18,
+    "to": 13,
+    "gained": 5
+   },
+   "sprint_winner": 4
+  },
+  {
+   "round": 7,
+   "meeting_key": 1260,
+   "session_key": 9987,
+   "name": "Emilia Romagna Grand Prix",
+   "circuit": "Imola",
+   "country": "Italy",
+   "date": "2025-05-18",
+   "sprint": false,
+   "winner": 1,
+   "pole": 81,
+   "fastest_lap": {
+    "driver": 1,
+    "time": 77.988,
+    "lap": 58
+   },
+   "climber": {
+    "driver": 44,
+    "from": 12,
+    "to": 4,
+    "gained": 8
+   },
+   "sprint_winner": null
+  },
+  {
+   "round": 8,
+   "meeting_key": 1261,
+   "session_key": 9979,
+   "name": "Monaco Grand Prix",
+   "circuit": "Monte Carlo",
+   "country": "Monaco",
+   "date": "2025-05-25",
+   "sprint": false,
+   "winner": 4,
+   "pole": 4,
+   "fastest_lap": {
+    "driver": 4,
+    "time": 73.221,
+    "lap": 78
+   },
+   "climber": {
+    "driver": 43,
+    "from": 20,
+    "to": 13,
+    "gained": 7
+   },
+   "sprint_winner": null
+  },
+  {
+   "round": 9,
+   "meeting_key": 1262,
+   "session_key": 9971,
+   "name": "Spanish Grand Prix",
+   "circuit": "Catalunya",
+   "country": "Spain",
+   "date": "2025-06-01",
+   "sprint": false,
+   "winner": 81,
+   "pole": 81,
+   "fastest_lap": {
+    "driver": 81,
+    "time": 75.743,
+    "lap": 61
+   },
+   "climber": {
+    "driver": 27,
+    "from": 16,
+    "to": 5,
+    "gained": 11
+   },
+   "sprint_winner": null
+  },
+  {
+   "round": 10,
+   "meeting_key": 1263,
+   "session_key": 9963,
+   "name": "Canadian Grand Prix",
+   "circuit": "Montreal",
+   "country": "Canada",
+   "date": "2025-06-15",
+   "sprint": false,
+   "winner": 63,
+   "pole": 63,
+   "fastest_lap": {
+    "driver": 63,
+    "time": 74.119,
+    "lap": 63
+   },
+   "climber": {
+    "driver": 55,
+    "from": 17,
+    "to": 10,
+    "gained": 7
+   },
+   "sprint_winner": null
+  },
+  {
+   "round": 11,
+   "meeting_key": 1264,
+   "session_key": 9955,
+   "name": "Austrian Grand Prix",
+   "circuit": "Spielberg",
+   "country": "Austria",
+   "date": "2025-06-29",
+   "sprint": false,
+   "winner": 4,
+   "pole": 4,
+   "fastest_lap": {
+    "driver": 81,
+    "time": 67.924,
+    "lap": 59
+   },
+   "climber": {
+    "driver": 27,
+    "from": 20,
+    "to": 9,
+    "gained": 11
+   },
+   "sprint_winner": null
+  },
+  {
+   "round": 12,
+   "meeting_key": 1277,
+   "session_key": 9947,
+   "name": "British Grand Prix",
+   "circuit": "Silverstone",
+   "country": "United Kingdom",
+   "date": "2025-07-06",
+   "sprint": false,
+   "winner": 4,
+   "pole": 1,
+   "fastest_lap": {
+    "driver": 81,
+    "time": 89.337,
+    "lap": 51
+   },
+   "climber": {
+    "driver": 27,
+    "from": 19,
+    "to": 3,
+    "gained": 16
+   },
+   "sprint_winner": null
+  },
+  {
+   "round": 13,
+   "meeting_key": 1265,
+   "session_key": 9939,
+   "name": "Belgian Grand Prix",
+   "circuit": "Spa-Francorchamps",
+   "country": "Belgium",
+   "date": "2025-07-27",
+   "sprint": true,
+   "winner": 81,
+   "pole": 4,
+   "fastest_lap": {
+    "driver": 12,
+    "time": 104.861,
+    "lap": 32
+   },
+   "climber": {
+    "driver": 44,
+    "from": 16,
+    "to": 7,
+    "gained": 9
+   },
+   "sprint_winner": 1
+  },
+  {
+   "round": 14,
+   "meeting_key": 1266,
+   "session_key": 9928,
+   "name": "Hungarian Grand Prix",
+   "circuit": "Hungaroring",
+   "country": "Hungary",
+   "date": "2025-08-03",
+   "sprint": false,
+   "winner": 4,
+   "pole": 16,
+   "fastest_lap": {
+    "driver": 63,
+    "time": 79.409,
+    "lap": 45
+   },
+   "climber": {
+    "driver": 27,
+    "from": 19,
+    "to": 13,
+    "gained": 6
+   },
+   "sprint_winner": null
+  },
+  {
+   "round": 15,
+   "meeting_key": 1267,
+   "session_key": 9920,
+   "name": "Dutch Grand Prix",
+   "circuit": "Zandvoort",
+   "country": "Netherlands",
+   "date": "2025-08-31",
+   "sprint": false,
+   "winner": 81,
+   "pole": 81,
+   "fastest_lap": {
+    "driver": 81,
+    "time": 72.271,
+    "lap": 60
+   },
+   "climber": {
+    "driver": 87,
+    "from": 19,
+    "to": 6,
+    "gained": 13
+   },
+   "sprint_winner": null
+  },
+  {
+   "round": 16,
+   "meeting_key": 1268,
+   "session_key": 9912,
+   "name": "Italian Grand Prix",
+   "circuit": "Monza",
+   "country": "Italy",
+   "date": "2025-09-07",
+   "sprint": false,
+   "winner": 1,
+   "pole": 1,
+   "fastest_lap": {
+    "driver": 4,
+    "time": 80.901,
+    "lap": 53
+   },
+   "climber": {
+    "driver": 23,
+    "from": 14,
+    "to": 7,
+    "gained": 7
+   },
+   "sprint_winner": null
+  },
+  {
+   "round": 17,
+   "meeting_key": 1269,
+   "session_key": 9904,
+   "name": "Azerbaijan Grand Prix",
+   "circuit": "Baku",
+   "country": "Azerbaijan",
+   "date": "2025-09-21",
+   "sprint": false,
+   "winner": 1,
+   "pole": 1,
+   "fastest_lap": {
+    "driver": 1,
+    "time": 103.388,
+    "lap": 50
+   },
+   "climber": {
+    "driver": 23,
+    "from": 19,
+    "to": 13,
+    "gained": 6
+   },
+   "sprint_winner": null
+  },
+  {
+   "round": 18,
+   "meeting_key": 1270,
+   "session_key": 9896,
+   "name": "Singapore Grand Prix",
+   "circuit": "Singapore",
+   "country": "Singapore",
+   "date": "2025-10-05",
+   "sprint": false,
+   "winner": 63,
+   "pole": 63,
+   "fastest_lap": {
+    "driver": 44,
+    "time": 93.808,
+    "lap": 48
+   },
+   "climber": {
+    "driver": 14,
+    "from": 10,
+    "to": 7,
+    "gained": 3
+   },
+   "sprint_winner": null
+  },
+  {
+   "round": 19,
+   "meeting_key": 1271,
+   "session_key": 9888,
+   "name": "United States Grand Prix",
+   "circuit": "Austin",
+   "country": "United States",
+   "date": "2025-10-19",
+   "sprint": true,
+   "winner": 1,
+   "pole": 1,
+   "fastest_lap": {
+    "driver": 12,
+    "time": 97.577,
+    "lap": 33
+   },
+   "climber": {
+    "driver": 22,
+    "from": 13,
+    "to": 7,
+    "gained": 6
+   },
+   "sprint_winner": 1
+  },
+  {
+   "round": 20,
+   "meeting_key": 1272,
+   "session_key": 9877,
+   "name": "Mexico City Grand Prix",
+   "circuit": "Mexico City",
+   "country": "Mexico",
+   "date": "2025-10-26",
+   "sprint": false,
+   "winner": 4,
+   "pole": 4,
+   "fastest_lap": {
+    "driver": 63,
+    "time": 80.052,
+    "lap": 50
+   },
+   "climber": {
+    "driver": 87,
+    "from": 10,
+    "to": 4,
+    "gained": 6
+   },
+   "sprint_winner": null
+  },
+  {
+   "round": 21,
+   "meeting_key": 1273,
+   "session_key": 9869,
+   "name": "S\u00e3o Paulo Grand Prix",
+   "circuit": "Interlagos",
+   "country": "Brazil",
+   "date": "2025-11-09",
+   "sprint": true,
+   "winner": 4,
+   "pole": 4,
+   "fastest_lap": {
+    "driver": 23,
+    "time": 72.4,
+    "lap": 59
+   },
+   "climber": {
+    "driver": 1,
+    "from": 16,
+    "to": 3,
+    "gained": 13
+   },
+   "sprint_winner": 4
+  },
+  {
+   "round": 22,
+   "meeting_key": 1274,
+   "session_key": 9858,
+   "name": "Las Vegas Grand Prix",
+   "circuit": "Las Vegas",
+   "country": "United States",
+   "date": "2025-11-23",
+   "sprint": false,
+   "winner": 1,
+   "pole": 4,
+   "fastest_lap": {
+    "driver": 1,
+    "time": 93.365,
+    "lap": 50
+   },
+   "climber": {
+    "driver": 12,
+    "from": 17,
+    "to": 3,
+    "gained": 14
+   },
+   "sprint_winner": null
+  },
+  {
+   "round": 23,
+   "meeting_key": 1275,
+   "session_key": 9850,
+   "name": "Qatar Grand Prix",
+   "circuit": "Lusail",
+   "country": "Qatar",
+   "date": "2025-11-30",
+   "sprint": true,
+   "winner": 1,
+   "pole": 81,
+   "fastest_lap": {
+    "driver": 81,
+    "time": 82.996,
+    "lap": 44
+   },
+   "climber": {
+    "driver": 44,
+    "from": 18,
+    "to": 12,
+    "gained": 6
+   },
+   "sprint_winner": 81
+  },
+  {
+   "round": 24,
+   "meeting_key": 1276,
+   "session_key": 9839,
+   "name": "Abu Dhabi Grand Prix",
+   "circuit": "Yas Marina Circuit",
+   "country": "United Arab Emirates",
+   "date": "2025-12-07",
+   "sprint": false,
+   "winner": 1,
+   "pole": 1,
+   "fastest_lap": {
+    "driver": 16,
+    "time": 86.725,
+    "lap": 45
+   },
+   "climber": {
+    "driver": 27,
+    "from": 18,
+    "to": 9,
+    "gained": 9
+   },
+   "sprint_winner": null
+  }
+ ],
+ "driver_info": {
+  "1": {
+   "number": 1,
+   "code": "VER",
+   "name": "Max Verstappen",
+   "team": "Red Bull Racing",
+   "color": "#4781D7"
+  },
+  "4": {
+   "number": 4,
+   "code": "NOR",
+   "name": "Lando Norris",
+   "team": "McLaren",
+   "color": "#F47600"
+  },
+  "5": {
+   "number": 5,
+   "code": "BOR",
+   "name": "Gabriel Bortoleto",
+   "team": "Kick Sauber",
+   "color": "#01C00E"
+  },
+  "6": {
+   "number": 6,
+   "code": "HAD",
+   "name": "Isack Hadjar",
+   "team": "Racing Bulls",
+   "color": "#6C98FF"
+  },
+  "7": {
+   "number": 7,
+   "code": "DOO",
+   "name": "Jack Doohan",
+   "team": "Alpine",
+   "color": "#0093CC"
+  },
+  "10": {
+   "number": 10,
+   "code": "GAS",
+   "name": "Pierre Gasly",
+   "team": "Alpine",
+   "color": "#00A1E8"
+  },
+  "12": {
+   "number": 12,
+   "code": "ANT",
+   "name": "Kimi Antonelli",
+   "team": "Mercedes",
+   "color": "#00D7B6"
+  },
+  "14": {
+   "number": 14,
+   "code": "ALO",
+   "name": "Fernando Alonso",
+   "team": "Aston Martin",
+   "color": "#229971"
+  },
+  "16": {
+   "number": 16,
+   "code": "LEC",
+   "name": "Charles Leclerc",
+   "team": "Ferrari",
+   "color": "#ED1131"
+  },
+  "18": {
+   "number": 18,
+   "code": "STR",
+   "name": "Lance Stroll",
+   "team": "Aston Martin",
+   "color": "#229971"
+  },
+  "22": {
+   "number": 22,
+   "code": "TSU",
+   "name": "Yuki Tsunoda",
+   "team": "Red Bull Racing",
+   "color": "#4781D7"
+  },
+  "23": {
+   "number": 23,
+   "code": "ALB",
+   "name": "Alexander Albon",
+   "team": "Williams",
+   "color": "#1868DB"
+  },
+  "27": {
+   "number": 27,
+   "code": "HUL",
+   "name": "Nico Hulkenberg",
+   "team": "Kick Sauber",
+   "color": "#01C00E"
+  },
+  "30": {
+   "number": 30,
+   "code": "LAW",
+   "name": "Liam Lawson",
+   "team": "Racing Bulls",
+   "color": "#6C98FF"
+  },
+  "31": {
+   "number": 31,
+   "code": "OCO",
+   "name": "Esteban Ocon",
+   "team": "Haas F1 Team",
+   "color": "#9C9FA2"
+  },
+  "44": {
+   "number": 44,
+   "code": "HAM",
+   "name": "Lewis Hamilton",
+   "team": "Ferrari",
+   "color": "#ED1131"
+  },
+  "55": {
+   "number": 55,
+   "code": "SAI",
+   "name": "Carlos Sainz",
+   "team": "Williams",
+   "color": "#1868DB"
+  },
+  "63": {
+   "number": 63,
+   "code": "RUS",
+   "name": "George Russell",
+   "team": "Mercedes",
+   "color": "#00D7B6"
+  },
+  "81": {
+   "number": 81,
+   "code": "PIA",
+   "name": "Oscar Piastri",
+   "team": "McLaren",
+   "color": "#F47600"
+  },
+  "87": {
+   "number": 87,
+   "code": "BEA",
+   "name": "Oliver Bearman",
+   "team": "Haas F1 Team",
+   "color": "#9C9FA2"
+  },
+  "43": {
+   "number": 43,
+   "code": "COL",
+   "name": "Franco Colapinto",
+   "team": "Alpine",
+   "color": "#00A1E8"
+  }
+ }
+}

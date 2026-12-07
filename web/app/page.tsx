@@ -1,447 +1,158 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
+import { useEffect, useMemo, useState } from "react";
 import CarIcon from "@/components/CarIcon";
-import EngineAudio from "@/components/EngineAudio";
-import EraPanel from "@/components/EraPanel";
-import EraPicker, { type EraSelection } from "@/components/EraPicker";
-import CarBadges from "@/components/CarBadges";
-import GridBattle from "@/components/GridBattle";
-import RacePace, { type PaceView } from "@/components/RacePace";
-import Insights from "@/components/Insights";
-import StrategyChart from "@/components/StrategyChart";
-import TimingTower from "@/components/TimingTower";
-import LapChart from "@/components/LapChart";
-import RadioPanel from "@/components/RadioPanel";
+import DriverPhoto, { type Photo } from "@/components/overview/DriverPhoto";
 import StatusBanner from "@/components/StatusBanner";
-import TelemetryCharts from "@/components/TelemetryCharts";
-import TrackMap from "@/components/TrackMap";
-import { at, COMPOUND_COLORS, fmtLap, interp } from "@/lib/trace";
 import { getJSON } from "@/lib/api";
-import type { Comparison, CornerInsight, DriverInfo, EventInfo, SessionSummary } from "@/lib/types";
+import { fmtLap } from "@/lib/trace";
 
-// three.js is large, so the 3D view loads separately and only in the browser.
-const Onboard3D = dynamic(() => import("@/components/Onboard3D"), {
-  ssr: false,
-  loading: () => <section className="panel onboard ob-loading">Loading 3D view…</section>,
-});
+// ---------------------------------------------------------------- API shapes
 
-type Mode = "session" | "era" | "pace";
-type View = "replay" | "analysis" | "onboard" | "timing" | "grid" | "radio" | PaceView;
-const VIEWS: { id: View; label: string; modes: Mode[] }[] = [
-  { id: "replay", label: "Replay", modes: ["session", "era"] },
-  { id: "analysis", label: "Analysis", modes: ["session", "era"] },
-  { id: "onboard", label: "Onboard 3D", modes: ["session", "era"] },
-  { id: "timing", label: "Timing", modes: ["session"] },
-  { id: "grid", label: "Grid battle", modes: ["session"] },
-  { id: "radio", label: "Team radio", modes: ["session"] },
-  { id: "prediction", label: "Prediction", modes: ["pace"] },
-  { id: "longruns", label: "Long runs", modes: ["pace"] },
-  { id: "backtest", label: "Backtest", modes: ["pace"] },
-  { id: "outlook", label: "Next season", modes: ["pace"] },
-];
+type DriverRow = {
+  number: number;
+  code: string;
+  name: string;
+  team: string | null;
+  color: string;
+  position: number | null;
+  points: number | null;
+  wins: number;
+  podiums: number;
+  poles: number;
+  sprint_wins: number;
+  fastest_laps: number;
+  dnfs: number;
+};
+type TeamRow = { team: string; color: string; position: number | null; points: number | null; wins: number; podiums: number; poles: number };
+type Leader = { number: number; code: string; name: string; team: string | null; color: string; value: number };
+type Race = {
+  round: number;
+  session_key: number;
+  name: string;
+  circuit: string;
+  country: string;
+  date: string;
+  sprint: boolean;
+  winner: number | null;
+  pole: number | null;
+  fastest_lap: { driver: number; time: number; lap: number } | null;
+  climber: { driver: number; from: number; to: number; gained: number } | null;
+  sprint_winner: number | null;
+};
+type Overview = {
+  year: number;
+  races_done: number;
+  races_total: number;
+  complete: boolean;
+  drivers: DriverRow[];
+  teams: TeamRow[];
+  records: Record<"wins" | "poles" | "podiums" | "fastest_laps" | "sprint_wins", Leader[]>;
+  races: Race[];
+  driver_info: Record<string, { number: number; code: string; name: string; team: string | null; color: string }>;
+};
+type CalEvent = {
+  meeting_key: number;
+  name: string;
+  location: string;
+  country: string;
+  circuit: string;
+  start: string;
+  end: string;
+  testing: boolean;
+  sprint: boolean;
+  cancelled: boolean;
+  sessions: { name: string; start: string; end: string }[];
+};
+type Regs = {
+  from: number;
+  to: number;
+  circuits: { circuit: string; name: string; pole_old: number; pole_new: number; diff_s: number; diff_pct: number; speed_old: number | null; speed_new: number | null }[];
+  excluded_wet: { circuit: string; wet_in: number[] }[];
+  avg_diff_s: number;
+  avg_diff_pct: number;
+  slower_count: number;
+  avg_speed_change: number | null;
+};
 
-const FIRST_YEAR = 2023; // OpenF1 coverage starts here
-const ALT_COLOR = "#5ee7ff"; // used for car B when both cars share a team colour
-const RATES = [0.25, 0.5, 1, 2, 4];
+type Section = "standings" | "records" | "races" | "calendar" | "regulations";
+const FIRST_YEAR = 2023;
 
-function LapSelect({ driver, value, onChange }: { driver?: DriverInfo; value: string; onChange: (v: string) => void }) {
-  return (
-    <select value={value} onChange={(e) => onChange(e.target.value)} aria-label="Lap">
-      <option value="fastest">Fastest lap{driver?.fastest_lap ? ` (L${driver.fastest_lap})` : ""}</option>
-      <option value="ultimate">Ultimate lap (best sectors)</option>
-      {driver?.laps.map((l) => (
-        <option key={l.lap} value={String(l.lap)}>
-          L{l.lap} · {fmtLap(l.time)} {l.compound ? `· ${l.compound[0]}` : ""}
-          {l.pit_out ? " · out lap" : ""}
-        </option>
-      ))}
-    </select>
-  );
-}
+// ---------------------------------------------------------------- page
 
-export default function Home() {
-  const years = useMemo(() => {
-    const now = new Date().getUTCFullYear();
-    return Array.from({ length: now - FIRST_YEAR + 1 }, (_, i) => now - i);
-  }, []);
-
-  const [year, setYear] = useState(2025);
-  const [events, setEvents] = useState<EventInfo[]>([]);
-  const [meeting, setMeeting] = useState<number | null>(null);
-  const [sessionKey, setSessionKey] = useState<number | null>(null);
-  const [summary, setSummary] = useState<SessionSummary | null>(null);
-  const [a, setA] = useState("");
-  const [b, setB] = useState("");
-  const [lapA, setLapA] = useState("fastest");
-  const [lapB, setLapB] = useState("fastest");
-  const [data, setData] = useState<Comparison | null>(null);
-  const [status, setStatus] = useState<string | null>("Loading season…");
+export default function Overview() {
+  const thisYear = new Date().getUTCFullYear();
+  const nextYear = thisYear + 1;
+  const years = useMemo(() => Array.from({ length: thisYear - FIRST_YEAR + 1 }, (_, i) => thisYear - i), [thisYear]);
+  const [year, setYear] = useState(thisYear);
+  const [section, setSection] = useState<Section>("standings");
+  const [data, setData] = useState<Overview | null>(null);
+  const [photos, setPhotos] = useState<Record<string, Photo>>({});
+  const [status, setStatus] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  const [t, setT] = useState(0);
-  const [playing, setPlaying] = useState(false);
-  const [rate, setRate] = useState(1);
-  const [follow, setFollow] = useState(false);
-  const [dominance, setDominance] = useState(true);
-  const [speedMap, setSpeedMap] = useState(false);
-  const [focusCorner, setFocusCorner] = useState<string | null>(null);
-  const [flash, setFlash] = useState<{ who: string; idx: number; key: number } | null>(null);
-  const leader = useRef<number | null>(null);
-  const pendingSeek = useRef<number | null>(null);
-  const [started, setStarted] = useState(false); // false in the server HTML, true once the app runs
-  const [sound, setSound] = useState(false);
-  const [help, setHelp] = useState(false);
-  // "session": two laps from one session. "era": the same circuit in two seasons (regulation ghost).
-  const [mode, setMode] = useState<Mode>("session");
-  const paceInit = useRef<{ year?: number; meeting?: number }>({});
-  const [paceSel, setPaceSel] = useState<{ year: number; meeting: number | null } | null>(null);
-  const onPaceSelect = useCallback((year: number, meeting: number | null) => setPaceSel({ year, meeting }), []);
-  const [eraSel, setEraSel] = useState<EraSelection | null>(null);
-  const eraInit = useRef<Partial<EraSelection>>({});
-  const [view, setViewState] = useState<View>("replay");
-  const views = VIEWS.filter((v) => v.modes.includes(mode));
-  const setView = useCallback((v: View) => {
-    setViewState(v);
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }, []);
-  const [toast, setToast] = useState<string | null>(null);
-
-  // A shared link (?y=2025&s=9693&a=NOR&b=VER&la=43&lb=fastest) restores that exact comparison.
-  type Shared = { s?: number; a?: string; b?: string; la?: string; lb?: string };
-  const shared = useRef<Shared | null>(null);
-  const [urlRead, setUrlRead] = useState(false);
+  // Links shared before the overview existed pointed at the lab on this path
   useEffect(() => {
-    setStarted(true);
-    (window as unknown as { __pacelabStarted?: boolean }).__pacelabStarted = true;
     const q = new URLSearchParams(window.location.search);
-    const tab = q.get("tab");
-    if (tab && VIEWS.some((v) => v.id === tab)) setViewState(tab as View);
-    if (q.get("mode") === "pace") {
-      paceInit.current = { year: Number(q.get("y")) || undefined, meeting: Number(q.get("m")) || undefined };
-      setMode("pace");
-    }
-    if (q.get("mode") === "era") {
-      const num = (k: string) => (q.get(k) ? Number(q.get(k)) : undefined);
-      eraInit.current = {
-        ya: num("ya"), yb: num("yb"), circuit: num("c"), session: q.get("ss") ?? undefined,
-        a: q.get("a") ?? undefined, b: q.get("b") ?? undefined, la: q.get("la") ?? undefined, lb: q.get("lb") ?? undefined,
-      };
-      setMode("era");
-    }
-    const y = Number(q.get("y"));
-    if (y >= FIRST_YEAR && y <= new Date().getUTCFullYear()) setYear(y);
-    if (q.get("s")) {
-      shared.current = {
-        s: Number(q.get("s")),
-        a: q.get("a") ?? undefined,
-        b: q.get("b") ?? undefined,
-        la: q.get("la") ?? undefined,
-        lb: q.get("lb") ?? undefined,
-      };
-    }
-    setUrlRead(true);
-  }, []);
+    if (q.has("s") || q.has("mode")) window.location.replace(`/lab${window.location.search}`);
+    const sec = q.get("section");
+    if (sec && ["standings", "records", "races", "calendar", "regulations"].includes(sec)) setSection(sec as Section);
+    const y = Number(q.get("year"));
+    if (y >= FIRST_YEAR && y <= thisYear) setYear(y);
+  }, [thisYear]);
 
-  const notify = useCallback((msg: string) => {
-    setToast(msg);
-    window.setTimeout(() => setToast(null), 1800);
-  }, []);
-
-  // Season -> events
   useEffect(() => {
-    if (!urlRead || mode !== "session") return;
-    let cancelled = false;
-    setSummary(null);
+    window.history.replaceState(null, "", `?year=${year}&section=${section}`);
+  }, [year, section]);
+
+  useEffect(() => {
+    let off = false;
     setData(null);
+    setError(null);
     setStatus("Loading season…");
-    setError(null);
-    getJSON<EventInfo[]>(`/api/events/${year}`, (m) => !cancelled && setStatus(m))
-      .then((evs) => {
-        if (cancelled) return;
-        setEvents(evs);
-        const want = shared.current?.s;
-        const fromLink = want ? evs.find((e) => e.sessions.some((x) => x.key === want)) : undefined;
-        const first = fromLink ?? evs[0];
-        setMeeting(first?.meeting_key ?? null);
-        const race = first?.sessions.find((s) => s.name === "Race") ?? first?.sessions.at(-1);
-        setSessionKey(fromLink ? want! : (race?.key ?? null));
-        if (!fromLink) shared.current = null;
-      })
-      .catch((e) => !cancelled && setError(e.message))
-      .finally(() => !cancelled && setStatus(null));
-    return () => {
-      cancelled = true;
-    };
-  }, [year, urlRead, mode]);
-
-  // Session -> drivers and laps
-  useEffect(() => {
-    if (!sessionKey) return;
-    let cancelled = false;
-    setSummary(null);
-    setData(null);
-    setStatus("Loading session…");
-    setError(null);
-    getJSON<SessionSummary>(`/api/session/${sessionKey}`, (m) => !cancelled && setStatus(m))
-      .then((s) => {
-        if (cancelled) return;
-        setSummary(s);
-        const link = shared.current?.s === sessionKey ? shared.current : null;
-        shared.current = null;
-        const has = (abbr?: string) => !!abbr && s.drivers.some((d) => d.abbr === abbr);
-        setA(has(link?.a) ? link!.a! : (s.drivers[0]?.abbr ?? ""));
-        setB(has(link?.b) ? link!.b! : (s.drivers[1]?.abbr ?? ""));
-        setLapA(link?.la ?? "fastest");
-        setLapB(link?.lb ?? "fastest");
-      })
-      .catch((e) => !cancelled && setError(e.message))
-      .finally(() => !cancelled && setStatus(null));
-    return () => {
-      cancelled = true;
-    };
-  }, [sessionKey]);
-
-  // Selection -> comparison
-  useEffect(() => {
-    if (mode !== "session" || !sessionKey || !a || !b || !summary || summary.session_key !== sessionKey) return;
-    let cancelled = false;
-    setStatus("Loading telemetry…");
-    setError(null);
-    setPlaying(false);
-    const q = new URLSearchParams({ a, b, lap_a: lapA, lap_b: lapB });
-    getJSON<Comparison>(`/api/compare/${sessionKey}?${q}`, (m) => !cancelled && setStatus(m))
+    getJSON<Overview>(`/api/overview/${year}`, (m) => !off && setStatus(m))
       .then((d) => {
-        if (cancelled) return;
-        setData(d);
-        setT(pendingSeek.current ?? 0);
-        if (pendingSeek.current != null) setPlaying(true);
-        pendingSeek.current = null;
-      })
-      .catch((e) => !cancelled && setError(e.message))
-      .finally(() => !cancelled && setStatus(null));
-    return () => {
-      cancelled = true;
-    };
-  }, [mode, sessionKey, summary, a, b, lapA, lapB]);
-
-  // Regulation ghost: car B comes from the same circuit in another season
-  useEffect(() => {
-    if (mode !== "era") return;
-    setData(null);
-    if (!eraSel) return;
-    let cancelled = false;
-    setStatus("Loading telemetry…");
-    setError(null);
-    setPlaying(false);
-    const q = new URLSearchParams({ a: eraSel.a, b: eraSel.b, lap_a: eraSel.la, lap_b: eraSel.lb, session_b: String(eraSel.kb) });
-    getJSON<Comparison>(`/api/compare/${eraSel.ka}?${q}`, (m) => !cancelled && setStatus(m))
-      .then((d) => {
-        if (cancelled) return;
-        setData(d);
-        setT(0);
-      })
-      .catch((e) => !cancelled && setError(e.message))
-      .finally(() => !cancelled && setStatus(null));
-    return () => {
-      cancelled = true;
-    };
-  }, [mode, eraSel]);
-
-  useEffect(() => {
-    // each mode has its own tabs; fall back to the first one when the current tab doesn't exist there
-    if (!VIEWS.find((v) => v.id === view)?.modes.includes(mode)) setViewState(VIEWS.find((v) => v.modes.includes(mode))!.id);
-  }, [mode, view]);
-
-  const switchMode = useCallback((m: Mode) => {
-    setData(null);
-    setStatus(null);
-    setError(null);
-    setPlaying(false);
-    setMode(m);
-  }, []);
-
-  const duration = data ? Math.max(data.cars[0].lap_time, data.cars[1].lap_time) : 0;
-
-  // Keep the address bar in sync so the current comparison can be shared or bookmarked.
-  useEffect(() => {
-    if (mode === "pace") {
-      if (!paceSel) return;
-      const q = new URLSearchParams({ mode: "pace", y: String(paceSel.year), m: String(paceSel.meeting ?? ""), tab: view });
-      window.history.replaceState(null, "", `?${q}`);
-      return;
-    }
-    if (mode === "era") {
-      if (!eraSel) return;
-      const e = eraSel;
-      const q = new URLSearchParams({ mode: "era", ya: String(e.ya), yb: String(e.yb), c: String(e.circuit), ss: e.session, a: e.a, b: e.b, la: e.la, lb: e.lb, tab: view });
-      window.history.replaceState(null, "", `?${q}`);
-      return;
-    }
-    if (!summary || !sessionKey || !a || !b) return;
-    const q = new URLSearchParams({ y: String(year), s: String(sessionKey), a, b, la: lapA, lb: lapB, tab: view });
-    window.history.replaceState(null, "", `?${q}`);
-  }, [mode, eraSel, paceSel, summary, year, sessionKey, a, b, lapA, lapB, view]);
-
-  const swap = useCallback(() => {
-    setA(b);
-    setB(a);
-    setLapA(lapB);
-    setLapB(lapA);
-  }, [a, b, lapA, lapB]);
-
-  const share = useCallback(async () => {
-    try {
-      await navigator.clipboard.writeText(window.location.href);
-      notify("Link copied — anyone with it sees this exact comparison");
-    } catch {
-      notify("Copy the address bar to share this comparison");
-    }
-  }, [notify]);
-
-  // Playback clock
-  useEffect(() => {
-    if (!playing) return;
-    let raf = 0;
-    let last = performance.now();
-    const tick = (now: number) => {
-      const dt = ((now - last) / 1000) * rate;
-      last = now;
-      setT((prev) => {
-        const next = prev + dt;
-        if (next >= duration) {
-          setPlaying(false);
-          return duration;
+        if (off) return;
+        // a season that hasn't started yet: show the previous one
+        if (d.races_done === 0 && year === thisYear) {
+          setYear(year - 1);
+          return;
         }
-        return next;
-      });
-      raf = requestAnimationFrame(tick);
+        setData(d);
+      })
+      .catch((e) => !off && setError(e.message))
+      .finally(() => !off && setStatus(null));
+    return () => {
+      off = true;
     };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [playing, rate, duration]);
+  }, [year, thisYear]);
 
-  // Keyboard shortcuts (shown with "?")
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      const tag = (e.target as HTMLElement)?.tagName;
-      if (tag === "SELECT" || tag === "INPUT" || tag === "TEXTAREA" || e.ctrlKey || e.metaKey || e.altKey) return;
-      const step = e.shiftKey ? 0.1 : 1;
-      switch (e.code) {
-        case "Space":
-          e.preventDefault();
-          setPlaying((p) => !p);
-          break;
-        case "ArrowRight":
-          e.preventDefault();
-          setT((x) => Math.min(duration, x + step));
-          break;
-        case "ArrowLeft":
-          e.preventDefault();
-          setT((x) => Math.max(0, x - step));
-          break;
-        case "Home":
-          setT(0);
-          break;
-        case "KeyF":
-          setFollow((f) => !f);
-          break;
-        case "KeyD":
-          setDominance((d) => !d);
-          break;
-        case "KeyV":
-          setSpeedMap((v) => !v);
-          break;
-        case "KeyM":
-          setSound((m) => !m);
-          break;
-        case "KeyS":
-          swap();
-          break;
-        case "Escape":
-          setHelp(false);
-          break;
-        case "Slash":
-          setHelp((h) => !h);
-          break;
-        default:
-          if (/^Digit[1-5]$/.test(e.code)) setRate(RATES[Number(e.code.slice(5)) - 1]);
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [duration, swap]);
+    if (!data) return;
+    const names = Object.values(data.driver_info).map((d) => d.name).filter((n) => !(n in photos));
+    if (!names.length) return;
+    getJSON<Record<string, Photo>>(`/api/photos?names=${encodeURIComponent(names.join(","))}`)
+      .then((p) => setPhotos((cur) => ({ ...cur, ...p })))
+      .catch(() => undefined);
+  }, [data, photos]);
 
-  const colors: [string, string] = useMemo(() => {
-    if (!data) return ["#888", "#ccc"];
-    const [ca, cb] = [data.cars[0].color, data.cars[1].color];
-    return [ca, ca.toLowerCase() === cb.toLowerCase() ? ALT_COLOR : cb];
-  }, [data]);
+  const info = (n: number | null | undefined) => (n == null ? undefined : data?.driver_info[String(n)]);
+  const photoOf = (n: number | null | undefined) => {
+    const d = info(n);
+    return d ? photos[d.name] : undefined;
+  };
 
-  const colorOf = useCallback(
-    (abbr: string | null) => {
-      if (data && abbr === data.cars[0].driver) return colors[0];
-      if (data && abbr === data.cars[1].driver) return colors[1];
-      return summary?.drivers.find((d) => d.abbr === abbr)?.color ?? "#555";
-    },
-    [data, colors, summary],
-  );
-
-  const onJump = useCallback(
-    (driver: string, lap: number, offset: number) => {
-      pendingSeek.current = Math.max(0, offset - 3);
-      if (driver === b) setLapB(String(lap));
-      else {
-        if (driver !== a) setA(driver);
-        setLapA(String(lap));
-      }
-      setView("replay");
-    },
-    [a, b, setView],
-  );
-
-  const event = events.find((e) => e.meeting_key === meeting);
-  const driverA = summary?.drivers.find((d) => d.abbr === a);
-  const driverB = summary?.drivers.find((d) => d.abbr === b);
-
-  // Live gap at car A's current position
-  let gap: number | null = null;
-  if (data) {
-    const dA = at(data.cars[0].trace, "d", Math.min(t, data.cars[0].lap_time));
-    gap = interp(data.delta.d, data.delta.delta, dA);
-  }
-
-  // Flash when the lead on the road changes hands during playback (ignore tiny wobbles).
-  const lead = gap == null || Math.abs(gap) < 0.02 ? null : gap > 0 ? 0 : 1;
-  useEffect(() => {
-    if (lead == null || !data) return;
-    if (playing && leader.current != null && leader.current !== lead) {
-      setFlash({ who: data.cars[lead].driver, idx: lead, key: Date.now() });
-    }
-    leader.current = lead;
-  }, [lead, playing, data]);
-  useEffect(() => {
-    leader.current = null;
-    setFlash(null);
-    setFocusCorner(null);
-  }, [data]);
-
-  const pickCorner = useCallback(
-    (c: CornerInsight) => {
-      if (!data) return;
-      const A = data.cars[0].trace;
-      setFocusCorner(c.corner);
-      setFollow(true);
-      setT(Math.max(0, interp(A.d, A.t, c.start) - 1));
-      setPlaying(true);
-      setView("replay");
-    },
-    [data, setView],
-  );
+  const sections: { id: Section; label: string }[] = [
+    { id: "standings", label: "Standings" },
+    { id: "records", label: "Records" },
+    { id: "races", label: "Races" },
+    { id: "calendar", label: `${nextYear} calendar` },
+    { id: "regulations", label: "Regulations" },
+  ];
 
   return (
-    <main>
+    <main className="overview-page">
       <header className="top">
         <div className="brand">
           <span className="logo" aria-hidden>
@@ -449,360 +160,559 @@ export default function Home() {
           </span>
           <div>
             <h1>Pace Lab</h1>
-            <p className="muted">Replay and compare laps, compare eras, and predict race pace from practice.</p>
+            <p className="muted">Formula 1 seasons, results and race pace, from open data.</p>
           </div>
-        </div>
-        <div className="seg modes" role="tablist" aria-label="Comparison type">
-          <button role="tab" aria-selected={mode === "session"} className={mode === "session" ? "on" : ""} onClick={() => switchMode("session")}>
-            Head to head
-          </button>
-          <button role="tab" aria-selected={mode === "era"} className={mode === "era" ? "on" : ""} onClick={() => switchMode("era")}>
-            Regulation ghost
-          </button>
-          <button role="tab" aria-selected={mode === "pace"} className={mode === "pace" ? "on" : ""} onClick={() => switchMode("pace")}>
-            Race pace
-          </button>
         </div>
         <div className="pickers">
-          {mode === "session" && (
-          <>
-          <label className="field">
-            <span>Season</span>
-            <select value={year} onChange={(e) => setYear(Number(e.target.value))}>
-              {years.map((y) => (
-                <option key={y}>{y}</option>
-              ))}
-            </select>
-          </label>
-          <label className="field">
-            <span>Grand Prix</span>
-          <select
-            value={meeting ?? ""}
-            onChange={(e) => {
-              const m = Number(e.target.value);
-              setMeeting(m);
-              const ev = events.find((x) => x.meeting_key === m);
-              const race = ev?.sessions.find((s) => s.name === "Race") ?? ev?.sessions.at(-1);
-              setSessionKey(race?.key ?? null);
-            }}
-          >
-            {events.map((ev) => (
-              <option key={ev.meeting_key} value={ev.meeting_key}>
-                {ev.name}
-              </option>
-            ))}
-          </select>
-          </label>
-          <label className="field">
-            <span>Session</span>
-            <select value={sessionKey ?? ""} onChange={(e) => setSessionKey(Number(e.target.value))}>
-              {event?.sessions.map((s) => (
-                <option key={s.key} value={s.key}>
-                  {s.name}
-                </option>
-              ))}
-            </select>
-          </label>
-          </>
+          {section !== "calendar" && section !== "regulations" && (
+            <label className="field">
+              <span>Season</span>
+              <select value={year} onChange={(e) => setYear(Number(e.target.value))}>
+                {years.map((y) => (
+                  <option key={y}>{y}</option>
+                ))}
+              </select>
+            </label>
           )}
-          <div className="head-actions">
-            <button className="ghost" onClick={share} disabled={!data && mode !== "pace"} title="Copy a link to this view">
-              Share
-            </button>
-            <button className="ghost" onClick={() => setHelp(true)} title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts">
-              Shortcuts
-            </button>
-          </div>
+          <Link href="/lab" className="cta">
+            Open Race Pace Lab
+          </Link>
         </div>
       </header>
 
-      {mode === "era" && (
-        <EraPicker initial={eraInit.current} onSelect={setEraSel} onStatus={setStatus} data={data} colors={colors} t={t} />
-      )}
-
-      {mode === "session" && summary && (
-        <section className="matchup">
-          {[
-            { who: a, setWho: setA, lap: lapA, setLap: setLapA, drv: driverA, idx: 0 },
-            { who: b, setWho: setB, lap: lapB, setLap: setLapB, drv: driverB, idx: 1 },
-          ].flatMap(({ who, setWho, lap, setLap, drv, idx }) => {
-            const car = data?.cars[idx];
-            const paint = data ? colors[idx] : (drv?.color ?? "#555");
-            return [
-              <div key={idx} className="car-card" style={{ borderColor: paint }}>
-                <div className="car-pick">
-                  <CarIcon
-                    color={paint}
-                    compound={COMPOUND_COLORS[car?.compound ?? ""] ?? "#777"}
-                    size={58}
-                    title={drv ? `${drv.name}, ${drv.team ?? ""}` : undefined}
-                  />
-                  <select
-                    value={who}
-                    onChange={(e) => {
-                      setWho(e.target.value);
-                      setLap("fastest");
-                    }}
-                    aria-label={`Driver ${idx ? "B" : "A"}`}
-                  >
-                    {summary.drivers.map((d) => (
-                      <option key={d.abbr} value={d.abbr}>
-                        {d.abbr} · {d.name}
-                        {d.team ? ` (${d.team})` : ""}
-                      </option>
-                    ))}
-                  </select>
-                  <LapSelect driver={drv} value={lap} onChange={setLap} />
-                </div>
-                {car && (
-                  <div className="readout">
-                    <div>
-                      <span className="big">{Math.round(at(car.trace, "speed", Math.min(t, car.lap_time)))}</span>
-                      <span className="unit">km/h</span>
-                    </div>
-                    <div>
-                      <span className="big">{Math.round(at(car.trace, "gear", Math.min(t, car.lap_time)))}</span>
-                      <span className="unit">gear</span>
-                    </div>
-                    <div className="bars">
-                      <span className="bar-label">THR</span>
-                      <div className="bar" role="meter" aria-label="Throttle" aria-valuenow={Math.round(at(car.trace, "throttle", Math.min(t, car.lap_time)))} aria-valuemin={0} aria-valuemax={100}>
-                        <i style={{ width: `${at(car.trace, "throttle", Math.min(t, car.lap_time))}%` }} className="thr" />
-                      </div>
-                      <span className="bar-label">BRK</span>
-                      <div className="bar" role="meter" aria-label="Brake" aria-valuenow={at(car.trace, "brake", Math.min(t, car.lap_time)) > 0.5 ? 100 : 0} aria-valuemin={0} aria-valuemax={100}>
-                        <i style={{ width: `${at(car.trace, "brake", Math.min(t, car.lap_time)) > 0.5 ? 100 : 0}%` }} className="brk" />
-                      </div>
-                    </div>
-                    <div className="laptime">
-                      <span>{fmtLap(car.lap_time)}</span>
-                      <span className="muted small">
-                        {car.ultimate ? "Ultimate" : `Lap ${car.lap}`}
-                        {car.compound && (
-                          <i className="dot" style={{ background: COMPOUND_COLORS[car.compound] ?? "#777" }} title={car.compound} />
-                        )}
-                      </span>
-                    </div>
-                  </div>
-                )}
-                {car && <CarBadges car={car} />}
-              </div>,
-            ].concat(
-              idx === 0
-                ? [
-                    <button key="swap" className="swap" onClick={swap} title="Swap cars A and B (S)" aria-label="Swap drivers">
-                      Swap
-                    </button>,
-                  ]
-                : [],
-            );
-          })}
-        </section>
-      )}
-
-      <nav className="tabs" role="tablist" aria-label="Views">
-        {views.map((v) => (
-          <button key={v.id} role="tab" aria-selected={view === v.id} className={view === v.id ? "on" : ""} onClick={() => setView(v.id)}>
-            {v.label}
+      <nav className="tabs" role="tablist" aria-label="Sections">
+        {sections.map((s) => (
+          <button key={s.id} role="tab" aria-selected={section === s.id} className={section === s.id ? "on" : ""} onClick={() => setSection(s.id)}>
+            {s.label}
           </button>
         ))}
       </nav>
 
       {error && <p className="error banner">{error}</p>}
-      {status && <StatusBanner text={status} />}
-      {!started && (
-        <p className="boot-hint" role="alert">
-          The app hasn&apos;t started. Try a hard reload (Ctrl+Shift+R). If it still doesn&apos;t start, something in the
-          browser is blocking its scripts: try a private window, or turn Brave Shields off for localhost.{" "}
-          <a href="" className="boot-reload">
-            Reload
-          </a>
-        </p>
-      )}
-      <noscript>
-        <p className="boot-hint now">JavaScript is turned off. Pace Lab needs JavaScript to run.</p>
-      </noscript>
+      {status && section !== "calendar" && section !== "regulations" && <StatusBanner text={status} />}
 
-      {mode === "pace" && (
-        <RacePace view={view as PaceView} initial={paceInit.current} onSelect={onPaceSelect} onStatus={setStatus} />
-      )}
+      {section === "standings" && data && <Standings d={data} photos={photos} />}
+      {section === "records" && data && <Records d={data} photos={photos} />}
+      {section === "races" && data && <Races d={data} info={info} photoOf={photoOf} />}
+      {section === "calendar" && <Calendar year={nextYear} />}
+      {section === "regulations" && <Regulations />}
 
-      {view === "replay" && (
-        <>
-          {!data && status && (
-            <section className="stage skeleton" aria-hidden>
-              <div className="panel map" />
-              <div className="panel" />
-            </section>
-          )}
-          {data && (
-            <>
-          <section className="stage">
-            <div className="panel map">
-              <TrackMap data={data} colors={colors} t={t} follow={follow} dominance={dominance && !speedMap} focusCorner={focusCorner} speedMap={speedMap} />
-              <div className="map-tools" role="group" aria-label="Map options">
-                <button className={follow ? "on" : ""} aria-pressed={follow} onClick={() => setFollow((f) => !f)}>
-                  Follow cam
-                </button>
-                <button className={dominance && !speedMap ? "on" : ""} aria-pressed={dominance && !speedMap} onClick={() => (setSpeedMap(false), setDominance((d) => !d || speedMap))}>
-                  Dominance
-                </button>
-                <button className={speedMap ? "on" : ""} aria-pressed={speedMap} onClick={() => setSpeedMap((v) => !v)} title={`Colour the track by ${data.cars[0].driver}'s speed`}>
-                  Speed map
-                </button>
-              </div>
-              {speedMap && (
-                <div className="legend small speed-legend">
-                  {data.cars[0].driver} speed: <span>80</span>
-                  <i className="grad" /> <span>340 km/h</span>
-                </div>
-              )}
-              {dominance && !speedMap && (
-                <div className="legend small">
-                  <i style={{ background: colors[0] }} /> {data.cars[0].driver} faster
-                  <i style={{ background: colors[1] }} /> {data.cars[1].driver} faster
-                </div>
-              )}
-              {flash && (
-                <div key={flash.key} className="flash" style={{ ["--c" as string]: colors[flash.idx] }} aria-live="polite">
-                  {flash.who} takes the lead
-                </div>
-              )}
-              <div className="gap" style={{ color: gap != null && gap >= 0 ? colors[0] : colors[1] }}>
-                {gap != null && (
-                  <>
-                    <span className="big">{gap >= 0 ? data.cars[0].driver : data.cars[1].driver}</span>
-                    <span> ahead by {Math.abs(gap).toFixed(3)}s</span>
-                  </>
-                )}
-              </div>
-            </div>
-            <div className="panel">
-              <TelemetryCharts data={data} colors={colors} t={t} onSeek={(s) => setT(s)} />
-            </div>
-          </section>
-
-          <section className="transport panel">
-            <button className="play" onClick={() => (t >= duration ? (setT(0), setPlaying(true)) : setPlaying((p) => !p))}>
-              {playing ? "Pause" : t >= duration ? "Replay" : "Play"}
-            </button>
-            <input
-              type="range"
-              min={0}
-              max={duration}
-              step={0.05}
-              value={t}
-              onChange={(e) => setT(Number(e.target.value))}
-              aria-label="Lap time"
-            />
-            <span className="clock">{fmtLap(t)}</span>
-            <div className="rates" role="group" aria-label="Playback speed">
-              {RATES.map((r) => (
-                <button key={r} className={r === rate ? "on" : ""} onClick={() => setRate(r)}>
-                  {r}×
-                </button>
-              ))}
-            </div>
-            <EngineAudio data={data} t={t} playing={playing} rate={rate} on={sound} onToggle={() => setSound((m) => !m)} />
-          </section>
-
-            </>
-          )}
-        </>
-      )}
-
-      {view === "analysis" && data && (
-        <>
-          {data.era && <EraPanel data={data} colors={colors} onSeek={(s) => (setT(s), setPlaying(true), setView("replay"))} />}
-          <Insights data={data} colors={colors} focus={focusCorner} onPick={pickCorner} />
-        </>
-      )}
-
-      {view === "onboard" && data && (
-        <>
-          <Onboard3D data={data} colors={colors} t={t} playing={playing} rate={rate} onRecordStart={() => (setT(0), setPlaying(true))} />
-          <section className="transport panel">
-            <button className="play" onClick={() => (t >= duration ? (setT(0), setPlaying(true)) : setPlaying((p) => !p))}>
-              {playing ? "Pause" : t >= duration ? "Replay" : "Play"}
-            </button>
-            <input
-              type="range"
-              min={0}
-              max={duration}
-              step={0.05}
-              value={t}
-              onChange={(e) => setT(Number(e.target.value))}
-              aria-label="Lap time"
-            />
-            <span className="clock">{fmtLap(t)}</span>
-            <div className="rates" role="group" aria-label="Playback speed">
-              {RATES.map((r) => (
-                <button key={r} className={r === rate ? "on" : ""} onClick={() => setRate(r)}>
-                  {r}×
-                </button>
-              ))}
-            </div>
-            <EngineAudio data={data} t={t} playing={playing} rate={rate} on={sound} onToggle={() => setSound((m) => !m)} />
-          </section>
-
-        </>
-      )}
-
-      {view === "timing" && mode === "session" && summary && (
-        <>
-          <TimingTower summary={summary} a={a} b={b} onSet={(idx, abbr) => (idx ? (setB(abbr), setLapB("fastest")) : (setA(abbr), setLapA("fastest")))} />
-          <LapChart
-            drivers={[driverA, driverB]}
-            colors={data ? colors : [driverA?.color ?? "#888", driverB?.color ?? "#ccc"]}
-            selected={[lapA, lapB]}
-            onPick={(idx, lap) => (idx ? setLapB(lap) : setLapA(lap))}
-          />
-          {/race|sprint/i.test(summary.session) && !/qualifying|shootout/i.test(summary.session) && <StrategyChart summary={summary} highlight={[a, b]} />}
-        </>
-      )}
-
-      {view === "grid" && mode === "session" && summary && <GridBattle summary={summary} />}
-
-      {view === "radio" && mode === "session" && summary && <RadioPanel summary={summary} focus={[a, b]} colorOf={colorOf} onJump={onJump} />}
-
-      {help && (
-        <div className="modal" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts" onClick={() => setHelp(false)}>
-          <div className="modal-card" onClick={(e) => e.stopPropagation()}>
-            <h2>Keyboard shortcuts</h2>
-            <dl className="keys">
-              {[
-                ["Space", "Play / pause"],
-                ["Left / Right", "Step 1 s (Shift: 0.1 s)"],
-                ["Home", "Back to the start line"],
-                ["1 – 5", "Speed 0.25× … 4×"],
-                ["F", "Follow cam"],
-                ["D", "Dominance map"],
-                ["V", "Speed map"],
-                ["M", "Engine sound"],
-                ["S", "Swap cars A and B"],
-                ["?", "This help"],
-              ].map(([k, v]) => (
-                <div key={k}>
-                  <dt>
-                    <kbd>{k}</kbd>
-                  </dt>
-                  <dd>{v}</dd>
-                </div>
-              ))}
-            </dl>
-            <button onClick={() => setHelp(false)}>Close</button>
-          </div>
-        </div>
-      )}
-      {toast && (
-        <div className="toast" role="status">
-          {toast}
-        </div>
-      )}
-
+      <PhotoCredits photos={photos} />
       <footer className="muted small">
-        Data: OpenF1 and MultiViewer. Unofficial project, not associated with Formula 1. Press ? for keyboard shortcuts.
+        Data: OpenF1. Photos: Wikimedia Commons (credits above). Unofficial project, not associated with Formula 1.
       </footer>
     </main>
+  );
+}
+
+// ---------------------------------------------------------------- standings
+
+function Standings({ d, photos }: { d: Overview; photos: Record<string, Photo> }) {
+  const champ = d.drivers[0];
+  const team = d.teams[0];
+  const label = d.complete ? `${d.year} champion` : `Leader after ${d.races_done} of ${d.races_total} races`;
+  const maxPts = Math.max(1, ...d.drivers.map((r) => r.points ?? 0));
+  const maxTeam = Math.max(1, ...d.teams.map((r) => r.points ?? 0));
+  return (
+    <>
+      <section className="hero-row">
+        {champ && (
+          <div className="hero panel" style={{ ["--c" as string]: champ.color }}>
+            <DriverPhoto name={champ.name} color={champ.color} photo={photos[champ.name]} size={112} />
+            <div>
+              <span className="eyebrow">{label}</span>
+              <h2 className="hero-name">{champ.name}</h2>
+              <p className="muted">{champ.team}</p>
+              <p className="hero-stats">
+                <strong>{champ.points}</strong> pts · {champ.wins} wins · {champ.poles} poles · {champ.podiums} podiums
+              </p>
+            </div>
+          </div>
+        )}
+        {team && (
+          <div className="hero panel" style={{ ["--c" as string]: team.color }}>
+            <span className="team-swatch" style={{ background: team.color }} aria-hidden>
+              <CarIcon color={team.color} compound="#777" size={96} />
+            </span>
+            <div>
+              <span className="eyebrow">{d.complete ? `${d.year} constructors' champion` : "Constructors' leader"}</span>
+              <h2 className="hero-name">{team.team}</h2>
+              <p className="hero-stats">
+                <strong>{team.points}</strong> pts · {team.wins} wins · {team.podiums} podiums · {team.poles} poles
+              </p>
+            </div>
+          </div>
+        )}
+      </section>
+
+      <section className="two-col">
+        <div className="panel">
+          <h2>Drivers&apos; championship</h2>
+          <div className="tower-scroll">
+            <table className="pace-table standings">
+              <thead>
+                <tr>
+                  <th>Pos</th>
+                  <th>Driver</th>
+                  <th>Points</th>
+                  <th aria-label="Points bar" />
+                  <th>Wins</th>
+                  <th>Podiums</th>
+                  <th>Poles</th>
+                </tr>
+              </thead>
+              <tbody>
+                {d.drivers.map((r) => (
+                  <tr key={r.number}>
+                    <td className="pos">{r.position}</td>
+                    <td>
+                      <span className="who">
+                        <DriverPhoto name={r.name} color={r.color} photo={photos[r.name]} size={30} />
+                        <span>
+                          <strong>{r.name}</strong>
+                          <span className="muted small"> {r.team}</span>
+                        </span>
+                      </span>
+                    </td>
+                    <td className="num">{r.points}</td>
+                    <td className="bar-cell">
+                      <span className="pts-bar">
+                        <i style={{ width: `${((r.points ?? 0) / maxPts) * 100}%`, background: r.color }} />
+                      </span>
+                    </td>
+                    <td className="num">{r.wins || "—"}</td>
+                    <td className="num">{r.podiums || "—"}</td>
+                    <td className="num">{r.poles || "—"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div className="panel">
+          <h2>Constructors&apos; championship</h2>
+          <div className="tower-scroll">
+            <table className="pace-table standings">
+              <thead>
+                <tr>
+                  <th>Pos</th>
+                  <th>Team</th>
+                  <th>Points</th>
+                  <th aria-label="Points bar" />
+                  <th>Wins</th>
+                </tr>
+              </thead>
+              <tbody>
+                {d.teams.map((r) => (
+                  <tr key={r.team}>
+                    <td className="pos">{r.position}</td>
+                    <td>
+                      <span className="team-bar" style={{ background: r.color }} />
+                      <strong>{r.team}</strong>
+                    </td>
+                    <td className="num">{r.points}</td>
+                    <td className="bar-cell">
+                      <span className="pts-bar">
+                        <i style={{ width: `${((r.points ?? 0) / maxTeam) * 100}%`, background: r.color }} />
+                      </span>
+                    </td>
+                    <td className="num">{r.wins || "—"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
+
+// ---------------------------------------------------------------- records
+
+function Records({ d, photos }: { d: Overview; photos: Record<string, Photo> }) {
+  const cards: { key: keyof Overview["records"]; label: string; note?: string }[] = [
+    { key: "wins", label: "Most wins" },
+    { key: "poles", label: "Most pole positions" },
+    { key: "podiums", label: "Most podiums" },
+    { key: "fastest_laps", label: "Most fastest laps", note: "Fastest lap of each race, from lap timing" },
+    { key: "sprint_wins", label: "Most sprint wins" },
+  ];
+  return (
+    <section className="records-grid">
+      {cards.map((c) => {
+        const rows = d.records[c.key];
+        const top = Math.max(1, ...rows.map((r) => r.value));
+        return (
+          <div key={c.key} className="panel record-card">
+            <h2>{c.label}</h2>
+            {rows.length === 0 && <p className="muted small">None this season.</p>}
+            <ol>
+              {rows.map((r, i) => (
+                <li key={r.number} className={i === 0 ? "first" : ""}>
+                  <DriverPhoto name={r.name} color={r.color} photo={photos[r.name]} size={i === 0 ? 56 : 34} />
+                  <span className="rec-name">
+                    <strong>{r.name}</strong>
+                    <span className="muted small">{r.team}</span>
+                  </span>
+                  <span className="rec-bar">
+                    <i style={{ width: `${(r.value / top) * 100}%`, background: r.color }} />
+                  </span>
+                  <span className="rec-val">{r.value}</span>
+                </li>
+              ))}
+            </ol>
+            {c.note && <p className="muted small">{c.note}</p>}
+          </div>
+        );
+      })}
+    </section>
+  );
+}
+
+// ---------------------------------------------------------------- races
+
+type Info = (n: number | null | undefined) => { name: string; code: string; color: string; team: string | null } | undefined;
+
+function Races({ d, info, photoOf }: { d: Overview; info: Info; photoOf: (n: number | null | undefined) => Photo | undefined }) {
+  const person = (n: number | null | undefined) => {
+    const p = info(n);
+    if (!p) return <span className="muted">—</span>;
+    return (
+      <span className="who">
+        <DriverPhoto name={p.name} color={p.color} photo={photoOf(n)} size={26} />
+        <span>{p.code}</span>
+      </span>
+    );
+  };
+  return (
+    <>
+      <p className="explain small">
+        Biggest climber is Pace Lab&apos;s data pick: the driver who gained the most places from their qualifying position to the finish. It is not
+        F1&apos;s official Driver of the Day, which is a fan vote and isn&apos;t published as open data.
+      </p>
+      <section className="race-grid">
+        {d.races.map((r) => (
+          <article key={r.session_key} className="panel race-card">
+            <header>
+              <span className="round">R{r.round}</span>
+              <div>
+                <h3>{r.name}</h3>
+                <p className="muted small">
+                  {new Date(r.date).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" })} · {r.circuit}
+                  {r.sprint ? " · Sprint weekend" : ""}
+                </p>
+              </div>
+            </header>
+            <dl>
+              <dt>Winner</dt>
+              <dd>{person(r.winner)}</dd>
+              <dt>Pole</dt>
+              <dd>{person(r.pole)}</dd>
+              <dt>Fastest lap</dt>
+              <dd>
+                {r.fastest_lap ? (
+                  <>
+                    {person(r.fastest_lap.driver)} <span className="muted small">{fmtLap(r.fastest_lap.time)}</span>
+                  </>
+                ) : (
+                  "—"
+                )}
+              </dd>
+              <dt>Biggest climber</dt>
+              <dd>
+                {r.climber ? (
+                  <>
+                    {person(r.climber.driver)}{" "}
+                    <span className="muted small">
+                      P{r.climber.from} to P{r.climber.to} (+{r.climber.gained})
+                    </span>
+                  </>
+                ) : (
+                  "—"
+                )}
+              </dd>
+              {r.sprint && (
+                <>
+                  <dt>Sprint winner</dt>
+                  <dd>{person(r.sprint_winner)}</dd>
+                </>
+              )}
+            </dl>
+            <Link href={`/lab?y=${d.year}&s=${r.session_key}&tab=replay`} className="card-link">
+              Replay in Race Pace Lab
+            </Link>
+          </article>
+        ))}
+      </section>
+    </>
+  );
+}
+
+// ---------------------------------------------------------------- calendar
+
+function Calendar({ year }: { year: number }) {
+  const [cal, setCal] = useState<{ events: CalEvent[] } | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  const [open, setOpen] = useState<number | null>(null);
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    getJSON<{ events: CalEvent[] }>(`/api/calendar/${year}`)
+      .then(setCal)
+      .catch((e) => setErr(e.message));
+    const id = setInterval(() => setNow(Date.now()), 60_000);
+    return () => clearInterval(id);
+  }, [year]);
+  if (err) return <p className="error banner">{err}</p>;
+  if (!cal) return <p className="muted banner">Loading calendar…</p>;
+  if (!cal.events.length) return <p className="muted banner">The {year} calendar hasn&apos;t been published in the open data yet.</p>;
+
+  const first = cal.events.find((e) => !e.testing && !e.cancelled);
+  const testing = cal.events.find((e) => e.testing);
+  const until = (iso: string) => {
+    const ms = new Date(iso).getTime() - now;
+    if (ms <= 0) return "under way";
+    const days = Math.floor(ms / 86_400_000);
+    return `${days} days`;
+  };
+  const fmtDay = (iso: string) => new Date(iso).toLocaleDateString(undefined, { day: "numeric", month: "short" });
+  const fmtTime = (iso: string) => new Date(iso).toLocaleString(undefined, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  let round = 0;
+  const races = cal.events.filter((e) => !e.testing).length;
+  const sprints = cal.events.filter((e) => e.sprint).length;
+
+  return (
+    <>
+      <section className="cal-summary">
+        {testing && (
+          <div className="tile">
+            <span className="muted small">Pre-season testing</span>
+            <span className="num">{until(testing.start)}</span>
+            <span className="muted small">
+              {fmtDay(testing.start)}, {testing.location}
+            </span>
+          </div>
+        )}
+        {first && (
+          <div className="tile">
+            <span className="muted small">First race</span>
+            <span className="num">{until(first.start)}</span>
+            <span className="muted small">
+              {first.name}, {fmtDay(first.start)}
+            </span>
+          </div>
+        )}
+        <div className="tile">
+          <span className="muted small">Season</span>
+          <span className="num">{races} rounds</span>
+          <span className="muted small">{sprints} sprint weekends</span>
+        </div>
+      </section>
+      <p className="muted small">Times are shown in your time zone. Click an event to see every session.</p>
+      <section className="cal-list">
+        {cal.events.map((e) => {
+          if (!e.testing) round += 1;
+          const isOpen = open === e.meeting_key;
+          return (
+            <article key={e.meeting_key} className={`panel cal-event ${e.testing ? "testing" : ""} ${e.cancelled ? "cancelled" : ""}`}>
+              <button className="cal-head" onClick={() => setOpen(isOpen ? null : e.meeting_key)} aria-expanded={isOpen}>
+                <span className="round">{e.testing ? "Test" : `R${round}`}</span>
+                <span className="cal-name">
+                  <strong>{e.name}</strong>
+                  <span className="muted small">
+                    {e.location}, {e.country}
+                  </span>
+                </span>
+                <span className="cal-dates">
+                  {fmtDay(e.start)} – {fmtDay(e.end)}
+                </span>
+                <span className="cal-tags">
+                  {e.sprint && <span className="chip-info">Sprint</span>}
+                  {e.cancelled && <span className="chip-info">Cancelled</span>}
+                </span>
+              </button>
+              {isOpen && (
+                <ul className="cal-sessions">
+                  {e.sessions.map((s) => (
+                    <li key={s.name + s.start}>
+                      <span>{s.name}</span>
+                      <span className="muted">{fmtTime(s.start)}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </article>
+          );
+        })}
+      </section>
+    </>
+  );
+}
+
+// ---------------------------------------------------------------- regulations
+
+const CHANGES: { title: string; text: string }[] = [
+  {
+    title: "Power units",
+    text: "Roughly half the power now comes from the electrical side: the electric motor's output rose to about 350 kW, from 120 kW. The MGU-H, which recovered energy from the turbo, was removed. Managing battery energy over a lap matters far more than before.",
+  },
+  {
+    title: "Active aerodynamics",
+    text: "Front and rear wings can switch between a high-downforce setting for corners and a low-drag setting for straights. This replaces DRS, which only opened a flap on the rear wing in set zones.",
+  },
+  {
+    title: "Overtaking aid",
+    text: "Instead of DRS, a driver within about a second of the car ahead can use extra electrical deployment (a manual override mode) to attack.",
+  },
+  {
+    title: "Smaller, lighter cars",
+    text: "The cars became shorter and narrower, and the minimum weight dropped by around 30 kg, aiming for more agile cars that follow each other more closely.",
+  },
+  {
+    title: "Sustainable fuel",
+    text: "The engines run on fully sustainable fuel.",
+  },
+  {
+    title: "New teams and engine suppliers",
+    text: "Cadillac joined as an eleventh team, and Audi took over the Sauber team as a works entry. Honda moved to Aston Martin, and Ford partnered Red Bull's own power unit programme.",
+  },
+];
+
+function Regulations() {
+  const [r, setR] = useState<Regs | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  useEffect(() => {
+    getJSON<Regs>("/api/regulations")
+      .then(setR)
+      .catch((e) => setErr(e.message));
+  }, []);
+  return (
+    <>
+      <p className="explain small">
+        The 2026 rules were the biggest change in years, and they stay in place for 2027. Below: what changed (a summary of the published
+        regulations), and what the timing data shows it did.
+      </p>
+      <section className="reg-grid">
+        {CHANGES.map((c) => (
+          <div key={c.title} className="panel reg-card">
+            <h3>{c.title}</h3>
+            <p>{c.text}</p>
+          </div>
+        ))}
+      </section>
+
+      <section className="panel reg-data">
+        <h2>What the data shows</h2>
+        {err && <p className="error small">{err}</p>}
+        {r && (
+          <>
+            <div className="score-tiles">
+              <div className="tile">
+                <span className="muted small">Average pole lap</span>
+                <span className="num">+{r.avg_diff_s.toFixed(2)} s</span>
+                <span className="muted small">{r.avg_diff_pct.toFixed(1)}% slower in {r.to} than {r.from}</span>
+              </div>
+              <div className="tile">
+                <span className="muted small">Circuits with a slower pole</span>
+                <span className="num">
+                  {r.slower_count} of {r.circuits.length}
+                </span>
+                <span className="muted small">dry qualifying in both seasons</span>
+              </div>
+              {r.avg_speed_change != null && (
+                <div className="tile">
+                  <span className="muted small">Top speed in qualifying</span>
+                  <span className="num">
+                    {r.avg_speed_change > 0 ? "+" : ""}
+                    {r.avg_speed_change.toFixed(0)} km/h
+                  </span>
+                  <span className="muted small">average change at the speed trap</span>
+                </div>
+              )}
+            </div>
+            <div className="tower-scroll">
+              <table className="pace-table">
+                <thead>
+                  <tr>
+                    <th>Circuit</th>
+                    <th>{r.from} pole</th>
+                    <th>{r.to} pole</th>
+                    <th>Change</th>
+                    <th>Top speed</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {r.circuits.map((c) => (
+                    <tr key={c.circuit}>
+                      <td>
+                        <strong>{c.circuit}</strong> <span className="muted small hide-sm">{c.name}</span>
+                      </td>
+                      <td className="num">{fmtLap(c.pole_old)}</td>
+                      <td className="num">{fmtLap(c.pole_new)}</td>
+                      <td className={`num ${c.diff_s > 0 ? "bad" : "good"}`}>
+                        {c.diff_s > 0 ? "+" : ""}
+                        {c.diff_s.toFixed(3)} s ({c.diff_pct > 0 ? "+" : ""}
+                        {c.diff_pct.toFixed(1)}%)
+                      </td>
+                      <td className="num muted">
+                        {c.speed_old ?? "—"} to {c.speed_new ?? "—"} km/h
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            {r.excluded_wet.length > 0 && (
+              <p className="muted small">
+                Left out because qualifying was wet in at least one season:{" "}
+                {r.excluded_wet.map((w) => `${w.circuit} (${w.wet_in.join(", ")})`).join(", ")}.
+              </p>
+            )}
+            <p className="small">
+              To see where the time goes, open the{" "}
+              <Link href="/lab?mode=era&tab=replay" className="back-link">
+                Regulation ghost
+              </Link>{" "}
+              in Race Pace Lab: it races a {r.from} lap against a {r.to} lap at the same circuit and shows, for example, the 2026 cars losing speed
+              at the end of long straights as they run out of electrical energy.
+            </p>
+          </>
+        )}
+      </section>
+    </>
+  );
+}
+
+// ---------------------------------------------------------------- photo credits
+
+function PhotoCredits({ photos }: { photos: Record<string, Photo> }) {
+  const used = Object.entries(photos).filter(([, p]) => p) as [string, NonNullable<Photo>][];
+  if (!used.length) return null;
+  return (
+    <details className="credits">
+      <summary className="muted small">Photo credits ({used.length})</summary>
+      <ul>
+        {used.map(([name, p]) => (
+          <li key={name} className="small">
+            {name}: {p.author},{" "}
+            {p.licence_url ? (
+              <a href={p.licence_url} target="_blank" rel="noreferrer">
+                {p.licence}
+              </a>
+            ) : (
+              p.licence
+            )}
+            {p.source && (
+              <>
+                ,{" "}
+                <a href={p.source} target="_blank" rel="noreferrer">
+                  Wikimedia Commons
+                </a>
+              </>
+            )}
+          </li>
+        ))}
+      </ul>
+    </details>
   );
 }
