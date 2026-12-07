@@ -1,0 +1,3499 @@
+{
+ "pooling": [
+  {
+   "driver_ridge": null,
+   "train_long_run": 0.461,
+   "test_long_run": 0.593
+  },
+  {
+   "driver_ridge": 0.5,
+   "train_long_run": 0.511,
+   "test_long_run": 0.64
+  },
+  {
+   "driver_ridge": 2.0,
+   "train_long_run": 0.519,
+   "test_long_run": 0.651
+  }
+ ],
+ "chosen": {
+  "fuel_s_per_lap": 0.0,
+  "tolerance": 0.02,
+  "min_laps": 5,
+  "driver_ridge": null,
+  "quali_weight": 1.0
+ },
+ "long_run_setting": {
+  "fuel_s_per_lap": 0.0,
+  "tolerance": 0.03,
+  "min_laps": 8,
+  "driver_ridge": 2.0
+ },
+ "summary": {
+  "train 2023-2024": {
+   "races": 41,
+   "model": {
+    "spearman": 0.764,
+    "top3": 0.585,
+    "mae_pos": 2.751
+   },
+   "long_run_only": {
+    "spearman": 0.519,
+    "top3": 0.578,
+    "mae_pos": 2.768
+   },
+   "quali": {
+    "spearman": 0.764,
+    "top3": 0.585,
+    "mae_pos": 2.751
+   },
+   "practice": {
+    "spearman": 0.571,
+    "top3": 0.423,
+    "mae_pos": 3.813
+   }
+  },
+  "test 2025-2026": {
+   "races": 43,
+   "model": {
+    "spearman": 0.794,
+    "top3": 0.674,
+    "mae_pos": 2.43
+   },
+   "long_run_only": {
+    "spearman": 0.651,
+    "top3": 0.636,
+    "mae_pos": 2.532
+   },
+   "quali": {
+    "spearman": 0.807,
+    "top3": 0.683,
+    "mae_pos": 2.405
+   },
+   "practice": {
+    "spearman": 0.765,
+    "top3": 0.589,
+    "mae_pos": 2.738
+   }
+  },
+  "2023": {
+   "races": 20,
+   "model": {
+    "spearman": 0.695,
+    "top3": 0.567,
+    "mae_pos": 3.139
+   },
+   "long_run_only": {
+    "spearman": 0.526,
+    "top3": 0.548,
+    "mae_pos": 2.877
+   },
+   "quali": {
+    "spearman": 0.695,
+    "top3": 0.567,
+    "mae_pos": 3.139
+   },
+   "practice": {
+    "spearman": 0.502,
+    "top3": 0.417,
+    "mae_pos": 4.083
+   }
+  },
+  "2024": {
+   "races": 21,
+   "model": {
+    "spearman": 0.829,
+    "top3": 0.603,
+    "mae_pos": 2.381
+   },
+   "long_run_only": {
+    "spearman": 0.513,
+    "top3": 0.6,
+    "mae_pos": 2.691
+   },
+   "quali": {
+    "spearman": 0.829,
+    "top3": 0.603,
+    "mae_pos": 2.381
+   },
+   "practice": {
+    "spearman": 0.637,
+    "top3": 0.429,
+    "mae_pos": 3.556
+   }
+  },
+  "2025": {
+   "races": 22,
+   "model": {
+    "spearman": 0.681,
+    "top3": 0.727,
+    "mae_pos": 3.094
+   },
+   "long_run_only": {
+    "spearman": 0.545,
+    "top3": 0.628,
+    "mae_pos": 3.005
+   },
+   "quali": {
+    "spearman": 0.701,
+    "top3": 0.746,
+    "mae_pos": 3.074
+   },
+   "practice": {
+    "spearman": 0.645,
+    "top3": 0.621,
+    "mae_pos": 3.458
+   }
+  },
+  "2026": {
+   "races": 21,
+   "model": {
+    "spearman": 0.913,
+    "top3": 0.619,
+    "mae_pos": 1.736
+   },
+   "long_run_only": {
+    "spearman": 0.763,
+    "top3": 0.646,
+    "mae_pos": 2.03
+   },
+   "quali": {
+    "spearman": 0.913,
+    "top3": 0.619,
+    "mae_pos": 1.736
+   },
+   "practice": {
+    "spearman": 0.891,
+    "top3": 0.556,
+    "mae_pos": 1.984
+   }
+  }
+ },
+ "weight_curve": [
+  {
+   "quali_weight": 0.0,
+   "train": 0.487,
+   "test": 0.611
+  },
+  {
+   "quali_weight": 0.25,
+   "train": 0.591,
+   "test": 0.705
+  },
+  {
+   "quali_weight": 0.5,
+   "train": 0.657,
+   "test": 0.756
+  },
+  {
+   "quali_weight": 0.75,
+   "train": 0.736,
+   "test": 0.785
+  },
+  {
+   "quali_weight": 0.9,
+   "train": 0.759,
+   "test": 0.794
+  },
+  {
+   "quali_weight": 1.0,
+   "train": 0.764,
+   "test": 0.794
+  }
+ ],
+ "wet_races": {
+  "races": 8,
+  "model": {
+   "spearman": 0.637,
+   "top3": 0.625,
+   "mae_pos": 3.407
+  },
+  "quali": {
+   "spearman": 0.637,
+   "top3": 0.625,
+   "mae_pos": 3.407
+  }
+ },
+ "weekends": [
+  {
+   "meeting_key": 1141,
+   "name": "Bahrain Grand Prix",
+   "year": 2023,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.621,
+     "top3": 0.667,
+     "mae_pos": 4.0,
+     "drivers": 20
+    },
+    "long_run": {
+     "spearman": 0.453,
+     "top3": 0.667,
+     "mae_pos": 4.63,
+     "drivers": 19
+    },
+    "quali": {
+     "spearman": 0.621,
+     "top3": 0.667,
+     "mae_pos": 4.0,
+     "drivers": 20
+    },
+    "practice": {
+     "spearman": 0.517,
+     "top3": 1.0,
+     "mae_pos": 4.6,
+     "drivers": 20
+    }
+   }
+  },
+  {
+   "meeting_key": 1142,
+   "name": "Saudi Arabian Grand Prix",
+   "year": 2023,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.789,
+     "top3": 0.667,
+     "mae_pos": 3.0,
+     "drivers": 20
+    },
+    "long_run": {
+     "spearman": 0.354,
+     "top3": 0.333,
+     "mae_pos": 3.71,
+     "drivers": 14
+    },
+    "quali": {
+     "spearman": 0.789,
+     "top3": 0.667,
+     "mae_pos": 3.0,
+     "drivers": 20
+    },
+    "practice": {
+     "spearman": 0.641,
+     "top3": 1.0,
+     "mae_pos": 3.5,
+     "drivers": 20
+    }
+   }
+  },
+  {
+   "meeting_key": 1143,
+   "name": "Australian Grand Prix",
+   "year": 2023,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.835,
+     "top3": 0.333,
+     "mae_pos": 2.25,
+     "drivers": 16
+    },
+    "long_run": null,
+    "quali": {
+     "spearman": 0.835,
+     "top3": 0.333,
+     "mae_pos": 2.25,
+     "drivers": 16
+    },
+    "practice": {
+     "spearman": 0.828,
+     "top3": 0.333,
+     "mae_pos": 2.0,
+     "drivers": 17
+    }
+   }
+  },
+  {
+   "meeting_key": 1207,
+   "name": "Azerbaijan Grand Prix",
+   "year": 2023,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Sprint"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.8,
+     "top3": 0.667,
+     "mae_pos": 2.74,
+     "drivers": 19
+    },
+    "long_run": {
+     "spearman": 0.836,
+     "top3": 0.667,
+     "mae_pos": 2.13,
+     "drivers": 15
+    },
+    "quali": {
+     "spearman": 0.8,
+     "top3": 0.667,
+     "mae_pos": 2.74,
+     "drivers": 19
+    },
+    "practice": {
+     "spearman": 0.582,
+     "top3": 0.667,
+     "mae_pos": 3.89,
+     "drivers": 19
+    }
+   }
+  },
+  {
+   "meeting_key": 1208,
+   "name": "Miami Grand Prix",
+   "year": 2023,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.806,
+     "top3": 0.667,
+     "mae_pos": 2.7,
+     "drivers": 20
+    },
+    "long_run": null,
+    "quali": {
+     "spearman": 0.806,
+     "top3": 0.667,
+     "mae_pos": 2.7,
+     "drivers": 20
+    },
+    "practice": {
+     "spearman": 0.692,
+     "top3": 0.667,
+     "mae_pos": 3.5,
+     "drivers": 20
+    }
+   }
+  },
+  {
+   "meeting_key": 1210,
+   "name": "Monaco Grand Prix",
+   "year": 2023,
+   "wet": true,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.758,
+     "top3": 0.667,
+     "mae_pos": 3.0,
+     "drivers": 20
+    },
+    "long_run": null,
+    "quali": {
+     "spearman": 0.758,
+     "top3": 0.667,
+     "mae_pos": 3.0,
+     "drivers": 20
+    },
+    "practice": {
+     "spearman": 0.638,
+     "top3": 0.333,
+     "mae_pos": 4.1,
+     "drivers": 20
+    }
+   }
+  },
+  {
+   "meeting_key": 1211,
+   "name": "Spanish Grand Prix",
+   "year": 2023,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.645,
+     "top3": 0.333,
+     "mae_pos": 3.8,
+     "drivers": 20
+    },
+    "long_run": {
+     "spearman": 0.604,
+     "top3": 0.667,
+     "mae_pos": 2.62,
+     "drivers": 13
+    },
+    "quali": {
+     "spearman": 0.645,
+     "top3": 0.333,
+     "mae_pos": 3.8,
+     "drivers": 20
+    },
+    "practice": {
+     "spearman": 0.612,
+     "top3": 0.667,
+     "mae_pos": 3.9,
+     "drivers": 20
+    }
+   }
+  },
+  {
+   "meeting_key": 1212,
+   "name": "Canadian Grand Prix",
+   "year": 2023,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.344,
+     "top3": 0.333,
+     "mae_pos": 5.26,
+     "drivers": 19
+    },
+    "long_run": {
+     "spearman": 0.527,
+     "top3": 0.333,
+     "mae_pos": 2.62,
+     "drivers": 13
+    },
+    "quali": {
+     "spearman": 0.344,
+     "top3": 0.333,
+     "mae_pos": 5.26,
+     "drivers": 19
+    },
+    "practice": {
+     "spearman": 0.675,
+     "top3": 0.333,
+     "mae_pos": 3.37,
+     "drivers": 19
+    }
+   }
+  },
+  {
+   "meeting_key": 1213,
+   "name": "Austrian Grand Prix",
+   "year": 2023,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Sprint"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.889,
+     "top3": 0.667,
+     "mae_pos": 2.11,
+     "drivers": 19
+    },
+    "long_run": null,
+    "quali": {
+     "spearman": 0.889,
+     "top3": 0.667,
+     "mae_pos": 2.11,
+     "drivers": 19
+    },
+    "practice": {
+     "spearman": 0.598,
+     "top3": 0.667,
+     "mae_pos": 3.26,
+     "drivers": 19
+    }
+   }
+  },
+  {
+   "meeting_key": 1214,
+   "name": "British Grand Prix",
+   "year": 2023,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.9,
+     "top3": 1.0,
+     "mae_pos": 1.58,
+     "drivers": 19
+    },
+    "long_run": {
+     "spearman": 0.555,
+     "top3": 0.333,
+     "mae_pos": 2.77,
+     "drivers": 13
+    },
+    "quali": {
+     "spearman": 0.9,
+     "top3": 1.0,
+     "mae_pos": 1.58,
+     "drivers": 19
+    },
+    "practice": {
+     "spearman": 0.458,
+     "top3": 0.0,
+     "mae_pos": 4.53,
+     "drivers": 19
+    }
+   }
+  },
+  {
+   "meeting_key": 1215,
+   "name": "Hungarian Grand Prix",
+   "year": 2023,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.445,
+     "top3": 0.333,
+     "mae_pos": 4.33,
+     "drivers": 18
+    },
+    "long_run": {
+     "spearman": 0.446,
+     "top3": 0.333,
+     "mae_pos": 3.47,
+     "drivers": 15
+    },
+    "quali": {
+     "spearman": 0.445,
+     "top3": 0.333,
+     "mae_pos": 4.33,
+     "drivers": 18
+    },
+    "practice": {
+     "spearman": 0.236,
+     "top3": 0.0,
+     "mae_pos": 5.44,
+     "drivers": 18
+    }
+   }
+  },
+  {
+   "meeting_key": 1216,
+   "name": "Belgian Grand Prix",
+   "year": 2023,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Sprint"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.695,
+     "top3": 0.667,
+     "mae_pos": 3.05,
+     "drivers": 19
+    },
+    "long_run": null,
+    "quali": {
+     "spearman": 0.695,
+     "top3": 0.667,
+     "mae_pos": 3.05,
+     "drivers": 19
+    },
+    "practice": {
+     "spearman": 0.156,
+     "top3": 0.0,
+     "mae_pos": 5.33,
+     "drivers": 18
+    }
+   }
+  },
+  {
+   "meeting_key": 1217,
+   "name": "Dutch Grand Prix",
+   "year": 2023,
+   "wet": true,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.577,
+     "top3": 0.333,
+     "mae_pos": 3.89,
+     "drivers": 19
+    },
+    "long_run": {
+     "spearman": 0.603,
+     "top3": 0.667,
+     "mae_pos": 3.53,
+     "drivers": 17
+    },
+    "quali": {
+     "spearman": 0.577,
+     "top3": 0.333,
+     "mae_pos": 3.89,
+     "drivers": 19
+    },
+    "practice": {
+     "spearman": 0.358,
+     "top3": 0.333,
+     "mae_pos": 5.26,
+     "drivers": 19
+    }
+   }
+  },
+  {
+   "meeting_key": 1218,
+   "name": "Italian Grand Prix",
+   "year": 2023,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.944,
+     "top3": 0.667,
+     "mae_pos": 1.47,
+     "drivers": 19
+    },
+    "long_run": {
+     "spearman": 0.381,
+     "top3": 0.667,
+     "mae_pos": 1.75,
+     "drivers": 8
+    },
+    "quali": {
+     "spearman": 0.944,
+     "top3": 0.667,
+     "mae_pos": 1.47,
+     "drivers": 19
+    },
+    "practice": {
+     "spearman": 0.754,
+     "top3": 0.667,
+     "mae_pos": 3.05,
+     "drivers": 19
+    }
+   }
+  },
+  {
+   "meeting_key": 1219,
+   "name": "Singapore Grand Prix",
+   "year": 2023,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.628,
+     "top3": 0.333,
+     "mae_pos": 3.33,
+     "drivers": 18
+    },
+    "long_run": {
+     "spearman": 0.576,
+     "top3": 0.667,
+     "mae_pos": 2.4,
+     "drivers": 10
+    },
+    "quali": {
+     "spearman": 0.628,
+     "top3": 0.333,
+     "mae_pos": 3.33,
+     "drivers": 18
+    },
+    "practice": {
+     "spearman": 0.688,
+     "top3": 0.333,
+     "mae_pos": 3.11,
+     "drivers": 18
+    }
+   }
+  },
+  {
+   "meeting_key": 1220,
+   "name": "Japanese Grand Prix",
+   "year": 2023,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.711,
+     "top3": 0.667,
+     "mae_pos": 2.89,
+     "drivers": 18
+    },
+    "long_run": null,
+    "quali": {
+     "spearman": 0.711,
+     "top3": 0.667,
+     "mae_pos": 2.89,
+     "drivers": 18
+    },
+    "practice": {
+     "spearman": 0.674,
+     "top3": 0.667,
+     "mae_pos": 3.0,
+     "drivers": 18
+    }
+   }
+  },
+  {
+   "meeting_key": 1221,
+   "name": "Qatar Grand Prix",
+   "year": 2023,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Sprint"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.829,
+     "top3": 0.667,
+     "mae_pos": 2.44,
+     "drivers": 18
+    },
+    "long_run": {
+     "spearman": 0.83,
+     "top3": 0.667,
+     "mae_pos": 1.2,
+     "drivers": 10
+    },
+    "quali": {
+     "spearman": 0.829,
+     "top3": 0.667,
+     "mae_pos": 2.44,
+     "drivers": 18
+    },
+    "practice": {
+     "spearman": 0.426,
+     "top3": 0.0,
+     "mae_pos": 4.78,
+     "drivers": 18
+    }
+   }
+  },
+  {
+   "meeting_key": 1222,
+   "name": "United States Grand Prix",
+   "year": 2023,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Sprint"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.571,
+     "top3": 0.333,
+     "mae_pos": 3.89,
+     "drivers": 18
+    },
+    "long_run": {
+     "spearman": 0.796,
+     "top3": 0.667,
+     "mae_pos": 2.44,
+     "drivers": 18
+    },
+    "quali": {
+     "spearman": 0.571,
+     "top3": 0.333,
+     "mae_pos": 3.89,
+     "drivers": 18
+    },
+    "practice": {
+     "spearman": 0.337,
+     "top3": 0.667,
+     "mae_pos": 4.33,
+     "drivers": 18
+    }
+   }
+  },
+  {
+   "meeting_key": 1223,
+   "name": "Mexico City Grand Prix",
+   "year": 2023,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.626,
+     "top3": 0.667,
+     "mae_pos": 3.26,
+     "drivers": 19
+    },
+    "long_run": {
+     "spearman": 0.264,
+     "top3": 0.333,
+     "mae_pos": 3.69,
+     "drivers": 13
+    },
+    "quali": {
+     "spearman": 0.626,
+     "top3": 0.667,
+     "mae_pos": 3.26,
+     "drivers": 19
+    },
+    "practice": {
+     "spearman": 0.53,
+     "top3": 0.333,
+     "mae_pos": 4.0,
+     "drivers": 19
+    }
+   }
+  },
+  {
+   "meeting_key": 1224,
+   "name": "S\u00e3o Paulo Grand Prix",
+   "year": 2023,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Sprint"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.73,
+     "top3": 1.0,
+     "mae_pos": 2.82,
+     "drivers": 17
+    },
+    "long_run": {
+     "spearman": 0.38,
+     "top3": 0.667,
+     "mae_pos": 4.12,
+     "drivers": 17
+    },
+    "quali": {
+     "spearman": 0.73,
+     "top3": 1.0,
+     "mae_pos": 2.82,
+     "drivers": 17
+    },
+    "practice": {
+     "spearman": -0.25,
+     "top3": 0.0,
+     "mae_pos": 6.24,
+     "drivers": 17
+    }
+   }
+  },
+  {
+   "meeting_key": 1225,
+   "name": "Las Vegas Grand Prix",
+   "year": 2023,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.239,
+     "top3": 0.333,
+     "mae_pos": 5.26,
+     "drivers": 19
+    },
+    "long_run": {
+     "spearman": 0.364,
+     "top3": 0.667,
+     "mae_pos": 2.73,
+     "drivers": 11
+    },
+    "quali": {
+     "spearman": 0.239,
+     "top3": 0.333,
+     "mae_pos": 5.26,
+     "drivers": 19
+    },
+    "practice": {
+     "spearman": 0.446,
+     "top3": 0.0,
+     "mae_pos": 4.53,
+     "drivers": 19
+    }
+   }
+  },
+  {
+   "meeting_key": 1226,
+   "name": "Abu Dhabi Grand Prix",
+   "year": 2023,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.85,
+     "top3": 0.333,
+     "mae_pos": 2.6,
+     "drivers": 20
+    },
+    "long_run": null,
+    "quali": {
+     "spearman": 0.85,
+     "top3": 0.333,
+     "mae_pos": 2.6,
+     "drivers": 20
+    },
+    "practice": {
+     "spearman": 0.438,
+     "top3": 0.333,
+     "mae_pos": 5.3,
+     "drivers": 20
+    }
+   }
+  },
+  {
+   "meeting_key": 1229,
+   "name": "Bahrain Grand Prix",
+   "year": 2024,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.827,
+     "top3": 0.333,
+     "mae_pos": 2.7,
+     "drivers": 20
+    },
+    "long_run": {
+     "spearman": 0.774,
+     "top3": 0.667,
+     "mae_pos": 3.0,
+     "drivers": 20
+    },
+    "quali": {
+     "spearman": 0.827,
+     "top3": 0.333,
+     "mae_pos": 2.7,
+     "drivers": 20
+    },
+    "practice": {
+     "spearman": 0.738,
+     "top3": 0.0,
+     "mae_pos": 3.4,
+     "drivers": 20
+    }
+   }
+  },
+  {
+   "meeting_key": 1230,
+   "name": "Saudi Arabian Grand Prix",
+   "year": 2024,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.849,
+     "top3": 1.0,
+     "mae_pos": 2.0,
+     "drivers": 18
+    },
+    "long_run": {
+     "spearman": 0.731,
+     "top3": 1.0,
+     "mae_pos": 2.0,
+     "drivers": 13
+    },
+    "quali": {
+     "spearman": 0.849,
+     "top3": 1.0,
+     "mae_pos": 2.0,
+     "drivers": 18
+    },
+    "practice": {
+     "spearman": 0.862,
+     "top3": 0.667,
+     "mae_pos": 2.33,
+     "drivers": 18
+    }
+   }
+  },
+  {
+   "meeting_key": 1231,
+   "name": "Australian Grand Prix",
+   "year": 2024,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.796,
+     "top3": 0.667,
+     "mae_pos": 2.44,
+     "drivers": 18
+    },
+    "long_run": {
+     "spearman": 0.459,
+     "top3": 0.667,
+     "mae_pos": 3.29,
+     "drivers": 14
+    },
+    "quali": {
+     "spearman": 0.796,
+     "top3": 0.667,
+     "mae_pos": 2.44,
+     "drivers": 18
+    },
+    "practice": {
+     "spearman": 0.626,
+     "top3": 0.667,
+     "mae_pos": 3.11,
+     "drivers": 18
+    }
+   }
+  },
+  {
+   "meeting_key": 1232,
+   "name": "Japanese Grand Prix",
+   "year": 2024,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.836,
+     "top3": 0.667,
+     "mae_pos": 2.47,
+     "drivers": 17
+    },
+    "long_run": {
+     "spearman": -0.357,
+     "top3": 0.333,
+     "mae_pos": 2.57,
+     "drivers": 7
+    },
+    "quali": {
+     "spearman": 0.836,
+     "top3": 0.667,
+     "mae_pos": 2.47,
+     "drivers": 17
+    },
+    "practice": {
+     "spearman": 0.792,
+     "top3": 0.333,
+     "mae_pos": 2.59,
+     "drivers": 17
+    }
+   }
+  },
+  {
+   "meeting_key": 1233,
+   "name": "Chinese Grand Prix",
+   "year": 2024,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Sprint"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.771,
+     "top3": 0.667,
+     "mae_pos": 2.8,
+     "drivers": 20
+    },
+    "long_run": {
+     "spearman": 0.68,
+     "top3": 0.667,
+     "mae_pos": 3.7,
+     "drivers": 20
+    },
+    "quali": {
+     "spearman": 0.771,
+     "top3": 0.667,
+     "mae_pos": 2.8,
+     "drivers": 20
+    },
+    "practice": {
+     "spearman": -0.074,
+     "top3": 0.333,
+     "mae_pos": 7.7,
+     "drivers": 20
+    }
+   }
+  },
+  {
+   "meeting_key": 1234,
+   "name": "Miami Grand Prix",
+   "year": 2024,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Sprint"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.875,
+     "top3": 0.667,
+     "mae_pos": 1.9,
+     "drivers": 20
+    },
+    "long_run": {
+     "spearman": 0.518,
+     "top3": 1.0,
+     "mae_pos": 4.0,
+     "drivers": 19
+    },
+    "quali": {
+     "spearman": 0.875,
+     "top3": 0.667,
+     "mae_pos": 1.9,
+     "drivers": 20
+    },
+    "practice": {
+     "spearman": 0.343,
+     "top3": 0.333,
+     "mae_pos": 4.8,
+     "drivers": 20
+    }
+   }
+  },
+  {
+   "meeting_key": 1235,
+   "name": "Emilia Romagna Grand Prix",
+   "year": 2024,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.877,
+     "top3": 0.667,
+     "mae_pos": 2.0,
+     "drivers": 20
+    },
+    "long_run": {
+     "spearman": 0.882,
+     "top3": 1.0,
+     "mae_pos": 1.38,
+     "drivers": 16
+    },
+    "quali": {
+     "spearman": 0.877,
+     "top3": 0.667,
+     "mae_pos": 2.0,
+     "drivers": 20
+    },
+    "practice": {
+     "spearman": 0.827,
+     "top3": 0.667,
+     "mae_pos": 2.5,
+     "drivers": 20
+    }
+   }
+  },
+  {
+   "meeting_key": 1236,
+   "name": "Monaco Grand Prix",
+   "year": 2024,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.824,
+     "top3": 0.0,
+     "mae_pos": 2.25,
+     "drivers": 16
+    },
+    "long_run": {
+     "spearman": 0.31,
+     "top3": 0.333,
+     "mae_pos": 2.25,
+     "drivers": 8
+    },
+    "quali": {
+     "spearman": 0.824,
+     "top3": 0.0,
+     "mae_pos": 2.25,
+     "drivers": 16
+    },
+    "practice": {
+     "spearman": 0.785,
+     "top3": 0.667,
+     "mae_pos": 1.88,
+     "drivers": 16
+    }
+   }
+  },
+  {
+   "meeting_key": 1237,
+   "name": "Canadian Grand Prix",
+   "year": 2024,
+   "wet": true,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.543,
+     "top3": 0.333,
+     "mae_pos": 4.5,
+     "drivers": 20
+    },
+    "long_run": null,
+    "quali": {
+     "spearman": 0.543,
+     "top3": 0.333,
+     "mae_pos": 4.5,
+     "drivers": 20
+    },
+    "practice": {
+     "spearman": 0.505,
+     "top3": 0.333,
+     "mae_pos": 4.7,
+     "drivers": 20
+    }
+   }
+  },
+  {
+   "meeting_key": 1238,
+   "name": "Spanish Grand Prix",
+   "year": 2024,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.878,
+     "top3": 0.333,
+     "mae_pos": 2.2,
+     "drivers": 20
+    },
+    "long_run": {
+     "spearman": 0.762,
+     "top3": 0.333,
+     "mae_pos": 2.59,
+     "drivers": 17
+    },
+    "quali": {
+     "spearman": 0.878,
+     "top3": 0.333,
+     "mae_pos": 2.2,
+     "drivers": 20
+    },
+    "practice": {
+     "spearman": 0.811,
+     "top3": 0.667,
+     "mae_pos": 2.5,
+     "drivers": 20
+    }
+   }
+  },
+  {
+   "meeting_key": 1239,
+   "name": "Austrian Grand Prix",
+   "year": 2024,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Sprint"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.958,
+     "top3": 0.667,
+     "mae_pos": 1.4,
+     "drivers": 20
+    },
+    "long_run": {
+     "spearman": 0.926,
+     "top3": 0.667,
+     "mae_pos": 1.9,
+     "drivers": 20
+    },
+    "quali": {
+     "spearman": 0.958,
+     "top3": 0.667,
+     "mae_pos": 1.4,
+     "drivers": 20
+    },
+    "practice": {
+     "spearman": 0.562,
+     "top3": 0.333,
+     "mae_pos": 4.5,
+     "drivers": 20
+    }
+   }
+  },
+  {
+   "meeting_key": 1240,
+   "name": "British Grand Prix",
+   "year": 2024,
+   "wet": true,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.83,
+     "top3": 1.0,
+     "mae_pos": 2.42,
+     "drivers": 19
+    },
+    "long_run": {
+     "spearman": 0.6,
+     "top3": 0.333,
+     "mae_pos": 1.56,
+     "drivers": 9
+    },
+    "quali": {
+     "spearman": 0.83,
+     "top3": 1.0,
+     "mae_pos": 2.42,
+     "drivers": 19
+    },
+    "practice": {
+     "spearman": 0.763,
+     "top3": 0.333,
+     "mae_pos": 3.16,
+     "drivers": 19
+    }
+   }
+  },
+  {
+   "meeting_key": 1241,
+   "name": "Hungarian Grand Prix",
+   "year": 2024,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.666,
+     "top3": 0.333,
+     "mae_pos": 3.6,
+     "drivers": 20
+    },
+    "long_run": {
+     "spearman": 0.275,
+     "top3": 0.333,
+     "mae_pos": 4.0,
+     "drivers": 14
+    },
+    "quali": {
+     "spearman": 0.666,
+     "top3": 0.333,
+     "mae_pos": 3.6,
+     "drivers": 20
+    },
+    "practice": {
+     "spearman": 0.597,
+     "top3": 0.333,
+     "mae_pos": 4.4,
+     "drivers": 20
+    }
+   }
+  },
+  {
+   "meeting_key": 1242,
+   "name": "Belgian Grand Prix",
+   "year": 2024,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.842,
+     "top3": 0.333,
+     "mae_pos": 2.53,
+     "drivers": 19
+    },
+    "long_run": {
+     "spearman": 0.692,
+     "top3": 0.0,
+     "mae_pos": 2.46,
+     "drivers": 13
+    },
+    "quali": {
+     "spearman": 0.842,
+     "top3": 0.333,
+     "mae_pos": 2.53,
+     "drivers": 19
+    },
+    "practice": {
+     "spearman": 0.621,
+     "top3": 0.0,
+     "mae_pos": 3.89,
+     "drivers": 19
+    }
+   }
+  },
+  {
+   "meeting_key": 1243,
+   "name": "Dutch Grand Prix",
+   "year": 2024,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.721,
+     "top3": 0.667,
+     "mae_pos": 3.16,
+     "drivers": 19
+    },
+    "long_run": {
+     "spearman": 0.821,
+     "top3": 1.0,
+     "mae_pos": 2.24,
+     "drivers": 17
+    },
+    "quali": {
+     "spearman": 0.721,
+     "top3": 0.667,
+     "mae_pos": 3.16,
+     "drivers": 19
+    },
+    "practice": {
+     "spearman": 0.435,
+     "top3": 0.0,
+     "mae_pos": 4.8,
+     "drivers": 20
+    }
+   }
+  },
+  {
+   "meeting_key": 1244,
+   "name": "Italian Grand Prix",
+   "year": 2024,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.888,
+     "top3": 0.667,
+     "mae_pos": 2.21,
+     "drivers": 19
+    },
+    "long_run": {
+     "spearman": 0.576,
+     "top3": 0.333,
+     "mae_pos": 2.2,
+     "drivers": 10
+    },
+    "quali": {
+     "spearman": 0.888,
+     "top3": 0.667,
+     "mae_pos": 2.21,
+     "drivers": 19
+    },
+    "practice": {
+     "spearman": 0.763,
+     "top3": 0.0,
+     "mae_pos": 3.16,
+     "drivers": 19
+    }
+   }
+  },
+  {
+   "meeting_key": 1245,
+   "name": "Azerbaijan Grand Prix",
+   "year": 2024,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.845,
+     "top3": 0.667,
+     "mae_pos": 2.3,
+     "drivers": 20
+    },
+    "long_run": {
+     "spearman": 0.248,
+     "top3": 0.667,
+     "mae_pos": 2.8,
+     "drivers": 10
+    },
+    "quali": {
+     "spearman": 0.845,
+     "top3": 0.667,
+     "mae_pos": 2.3,
+     "drivers": 20
+    },
+    "practice": {
+     "spearman": 0.729,
+     "top3": 0.333,
+     "mae_pos": 3.2,
+     "drivers": 20
+    }
+   }
+  },
+  {
+   "meeting_key": 1246,
+   "name": "Singapore Grand Prix",
+   "year": 2024,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.934,
+     "top3": 1.0,
+     "mae_pos": 1.5,
+     "drivers": 20
+    },
+    "long_run": {
+     "spearman": -0.667,
+     "top3": 0.0,
+     "mae_pos": 4.0,
+     "drivers": 9
+    },
+    "quali": {
+     "spearman": 0.934,
+     "top3": 1.0,
+     "mae_pos": 1.5,
+     "drivers": 20
+    },
+    "practice": {
+     "spearman": 0.859,
+     "top3": 0.667,
+     "mae_pos": 2.4,
+     "drivers": 20
+    }
+   }
+  },
+  {
+   "meeting_key": 1247,
+   "name": "United States Grand Prix",
+   "year": 2024,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Sprint"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.847,
+     "top3": 0.667,
+     "mae_pos": 2.42,
+     "drivers": 19
+    },
+    "long_run": {
+     "spearman": 0.805,
+     "top3": 1.0,
+     "mae_pos": 2.53,
+     "drivers": 19
+    },
+    "quali": {
+     "spearman": 0.847,
+     "top3": 0.667,
+     "mae_pos": 2.42,
+     "drivers": 19
+    },
+    "practice": {
+     "spearman": 0.789,
+     "top3": 1.0,
+     "mae_pos": 2.32,
+     "drivers": 19
+    }
+   }
+  },
+  {
+   "meeting_key": 1248,
+   "name": "Mexico City Grand Prix",
+   "year": 2024,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.897,
+     "top3": 0.667,
+     "mae_pos": 1.76,
+     "drivers": 17
+    },
+    "long_run": null,
+    "quali": {
+     "spearman": 0.897,
+     "top3": 0.667,
+     "mae_pos": 1.76,
+     "drivers": 17
+    },
+    "practice": {
+     "spearman": 0.664,
+     "top3": 0.667,
+     "mae_pos": 2.94,
+     "drivers": 17
+    }
+   }
+  },
+  {
+   "meeting_key": 1249,
+   "name": "S\u00e3o Paulo Grand Prix",
+   "year": 2024,
+   "wet": true,
+   "sessions": [
+    "Practice 1",
+    "Sprint"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.595,
+     "top3": 0.667,
+     "mae_pos": 3.56,
+     "drivers": 18
+    },
+    "long_run": {
+     "spearman": 0.393,
+     "top3": 0.333,
+     "mae_pos": 4.56,
+     "drivers": 18
+    },
+    "quali": {
+     "spearman": 0.595,
+     "top3": 0.667,
+     "mae_pos": 3.56,
+     "drivers": 18
+    },
+    "practice": {
+     "spearman": 0.323,
+     "top3": 0.667,
+     "mae_pos": 4.56,
+     "drivers": 18
+    }
+   }
+  },
+  {
+   "meeting_key": 1250,
+   "name": "Las Vegas Grand Prix",
+   "year": 2024,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.624,
+     "top3": 0.667,
+     "mae_pos": 3.5,
+     "drivers": 20
+    },
+    "long_run": {
+     "spearman": 0.717,
+     "top3": 1.0,
+     "mae_pos": 1.33,
+     "drivers": 9
+    },
+    "quali": {
+     "spearman": 0.624,
+     "top3": 0.667,
+     "mae_pos": 3.5,
+     "drivers": 20
+    },
+    "practice": {
+     "spearman": 0.686,
+     "top3": 0.333,
+     "mae_pos": 3.8,
+     "drivers": 20
+    }
+   }
+  },
+  {
+   "meeting_key": 1251,
+   "name": "Qatar Grand Prix",
+   "year": 2024,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Sprint"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.868,
+     "top3": 0.667,
+     "mae_pos": 2.12,
+     "drivers": 17
+    },
+    "long_run": {
+     "spearman": 0.591,
+     "top3": 0.333,
+     "mae_pos": 3.18,
+     "drivers": 17
+    },
+    "quali": {
+     "spearman": 0.868,
+     "top3": 0.667,
+     "mae_pos": 2.12,
+     "drivers": 17
+    },
+    "practice": {
+     "spearman": 0.328,
+     "top3": 0.667,
+     "mae_pos": 4.35,
+     "drivers": 17
+    }
+   }
+  },
+  {
+   "meeting_key": 1252,
+   "name": "Abu Dhabi Grand Prix",
+   "year": 2024,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.784,
+     "top3": 0.667,
+     "mae_pos": 2.74,
+     "drivers": 19
+    },
+    "long_run": {
+     "spearman": 0.527,
+     "top3": 0.667,
+     "mae_pos": 2.4,
+     "drivers": 10
+    },
+    "quali": {
+     "spearman": 0.784,
+     "top3": 0.667,
+     "mae_pos": 2.74,
+     "drivers": 19
+    },
+    "practice": {
+     "spearman": 0.626,
+     "top3": 0.333,
+     "mae_pos": 4.11,
+     "drivers": 19
+    }
+   }
+  },
+  {
+   "meeting_key": 1254,
+   "name": "Australian Grand Prix",
+   "year": 2025,
+   "wet": true,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.853,
+     "top3": 1.0,
+     "mae_pos": 1.62,
+     "drivers": 16
+    },
+    "long_run": {
+     "spearman": 0.446,
+     "top3": 0.667,
+     "mae_pos": 3.0,
+     "drivers": 14
+    },
+    "quali": {
+     "spearman": 0.853,
+     "top3": 1.0,
+     "mae_pos": 1.62,
+     "drivers": 16
+    },
+    "practice": {
+     "spearman": 0.873,
+     "top3": 0.667,
+     "mae_pos": 1.76,
+     "drivers": 17
+    }
+   }
+  },
+  {
+   "meeting_key": 1255,
+   "name": "Chinese Grand Prix",
+   "year": 2025,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Sprint"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.711,
+     "top3": 1.0,
+     "mae_pos": 2.84,
+     "drivers": 19
+    },
+    "long_run": {
+     "spearman": 0.593,
+     "top3": 0.333,
+     "mae_pos": 4.21,
+     "drivers": 19
+    },
+    "quali": {
+     "spearman": 0.711,
+     "top3": 1.0,
+     "mae_pos": 2.84,
+     "drivers": 19
+    },
+    "practice": {
+     "spearman": 0.575,
+     "top3": 0.667,
+     "mae_pos": 3.68,
+     "drivers": 19
+    }
+   }
+  },
+  {
+   "meeting_key": 1256,
+   "name": "Japanese Grand Prix",
+   "year": 2025,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.776,
+     "top3": 0.667,
+     "mae_pos": 3.1,
+     "drivers": 20
+    },
+    "long_run": {
+     "spearman": 0.714,
+     "top3": 0.667,
+     "mae_pos": 1.14,
+     "drivers": 7
+    },
+    "quali": {
+     "spearman": 0.776,
+     "top3": 0.667,
+     "mae_pos": 3.1,
+     "drivers": 20
+    },
+    "practice": {
+     "spearman": 0.695,
+     "top3": 0.667,
+     "mae_pos": 3.4,
+     "drivers": 20
+    }
+   }
+  },
+  {
+   "meeting_key": 1257,
+   "name": "Bahrain Grand Prix",
+   "year": 2025,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.829,
+     "top3": 0.667,
+     "mae_pos": 2.4,
+     "drivers": 20
+    },
+    "long_run": {
+     "spearman": 0.382,
+     "top3": 0.667,
+     "mae_pos": 3.47,
+     "drivers": 15
+    },
+    "quali": {
+     "spearman": 0.829,
+     "top3": 0.667,
+     "mae_pos": 2.4,
+     "drivers": 20
+    },
+    "practice": {
+     "spearman": 0.611,
+     "top3": 0.667,
+     "mae_pos": 3.9,
+     "drivers": 20
+    }
+   }
+  },
+  {
+   "meeting_key": 1258,
+   "name": "Saudi Arabian Grand Prix",
+   "year": 2025,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.95,
+     "top3": 0.667,
+     "mae_pos": 1.33,
+     "drivers": 18
+    },
+    "long_run": null,
+    "quali": {
+     "spearman": 0.95,
+     "top3": 0.667,
+     "mae_pos": 1.33,
+     "drivers": 18
+    },
+    "practice": {
+     "spearman": 0.907,
+     "top3": 0.667,
+     "mae_pos": 1.89,
+     "drivers": 18
+    }
+   }
+  },
+  {
+   "meeting_key": 1259,
+   "name": "Miami Grand Prix",
+   "year": 2025,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Sprint"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.829,
+     "top3": 1.0,
+     "mae_pos": 2.12,
+     "drivers": 16
+    },
+    "long_run": {
+     "spearman": 0.802,
+     "top3": 0.667,
+     "mae_pos": 2.0,
+     "drivers": 14
+    },
+    "quali": {
+     "spearman": 0.829,
+     "top3": 1.0,
+     "mae_pos": 2.12,
+     "drivers": 16
+    },
+    "practice": {
+     "spearman": 0.606,
+     "top3": 0.667,
+     "mae_pos": 3.12,
+     "drivers": 16
+    }
+   }
+  },
+  {
+   "meeting_key": 1260,
+   "name": "Emilia Romagna Grand Prix",
+   "year": 2025,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.786,
+     "top3": 0.333,
+     "mae_pos": 2.63,
+     "drivers": 19
+    },
+    "long_run": null,
+    "quali": {
+     "spearman": 0.786,
+     "top3": 0.333,
+     "mae_pos": 2.63,
+     "drivers": 19
+    },
+    "practice": {
+     "spearman": 0.777,
+     "top3": 0.667,
+     "mae_pos": 2.3,
+     "drivers": 20
+    }
+   }
+  },
+  {
+   "meeting_key": 1261,
+   "name": "Monaco Grand Prix",
+   "year": 2025,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.868,
+     "top3": 1.0,
+     "mae_pos": 2.32,
+     "drivers": 19
+    },
+    "long_run": {
+     "spearman": -0.029,
+     "top3": 0.667,
+     "mae_pos": 2.0,
+     "drivers": 6
+    },
+    "quali": {
+     "spearman": 0.868,
+     "top3": 1.0,
+     "mae_pos": 2.32,
+     "drivers": 19
+    },
+    "practice": {
+     "spearman": 0.793,
+     "top3": 0.667,
+     "mae_pos": 2.63,
+     "drivers": 19
+    }
+   }
+  },
+  {
+   "meeting_key": 1262,
+   "name": "Spanish Grand Prix",
+   "year": 2025,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.723,
+     "top3": 1.0,
+     "mae_pos": 3.05,
+     "drivers": 19
+    },
+    "long_run": {
+     "spearman": 0.763,
+     "top3": 0.333,
+     "mae_pos": 3.11,
+     "drivers": 18
+    },
+    "quali": {
+     "spearman": 0.723,
+     "top3": 1.0,
+     "mae_pos": 3.05,
+     "drivers": 19
+    },
+    "practice": {
+     "spearman": 0.839,
+     "top3": 0.667,
+     "mae_pos": 2.32,
+     "drivers": 19
+    }
+   }
+  },
+  {
+   "meeting_key": 1263,
+   "name": "Canadian Grand Prix",
+   "year": 2025,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.774,
+     "top3": 0.333,
+     "mae_pos": 3.4,
+     "drivers": 20
+    },
+    "long_run": {
+     "spearman": 0.626,
+     "top3": 0.667,
+     "mae_pos": 3.12,
+     "drivers": 16
+    },
+    "quali": {
+     "spearman": 0.774,
+     "top3": 0.333,
+     "mae_pos": 3.4,
+     "drivers": 20
+    },
+    "practice": {
+     "spearman": 0.701,
+     "top3": 0.667,
+     "mae_pos": 3.8,
+     "drivers": 20
+    }
+   }
+  },
+  {
+   "meeting_key": 1264,
+   "name": "Austrian Grand Prix",
+   "year": 2025,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.629,
+     "top3": 1.0,
+     "mae_pos": 2.88,
+     "drivers": 16
+    },
+    "long_run": {
+     "spearman": 0.764,
+     "top3": 1.0,
+     "mae_pos": 2.13,
+     "drivers": 15
+    },
+    "quali": {
+     "spearman": 0.629,
+     "top3": 1.0,
+     "mae_pos": 2.88,
+     "drivers": 16
+    },
+    "practice": {
+     "spearman": 0.794,
+     "top3": 1.0,
+     "mae_pos": 2.0,
+     "drivers": 16
+    }
+   }
+  },
+  {
+   "meeting_key": 1265,
+   "name": "Belgian Grand Prix",
+   "year": 2025,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Sprint"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.577,
+     "top3": 0.667,
+     "mae_pos": 3.8,
+     "drivers": 20
+    },
+    "long_run": {
+     "spearman": 0.544,
+     "top3": 1.0,
+     "mae_pos": 4.0,
+     "drivers": 20
+    },
+    "quali": {
+     "spearman": 0.577,
+     "top3": 0.667,
+     "mae_pos": 3.8,
+     "drivers": 20
+    },
+    "practice": {
+     "spearman": 0.598,
+     "top3": 1.0,
+     "mae_pos": 4.3,
+     "drivers": 20
+    }
+   }
+  },
+  {
+   "meeting_key": 1266,
+   "name": "Hungarian Grand Prix",
+   "year": 2025,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.466,
+     "top3": 0.667,
+     "mae_pos": 4.7,
+     "drivers": 20
+    },
+    "long_run": {
+     "spearman": 0.393,
+     "top3": 0.333,
+     "mae_pos": 3.0,
+     "drivers": 14
+    },
+    "quali": {
+     "spearman": 0.466,
+     "top3": 0.667,
+     "mae_pos": 4.7,
+     "drivers": 20
+    },
+    "practice": {
+     "spearman": 0.504,
+     "top3": 0.667,
+     "mae_pos": 4.7,
+     "drivers": 20
+    }
+   }
+  },
+  {
+   "meeting_key": 1267,
+   "name": "Dutch Grand Prix",
+   "year": 2025,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.731,
+     "top3": 1.0,
+     "mae_pos": 2.9,
+     "drivers": 20
+    },
+    "long_run": {
+     "spearman": 0.738,
+     "top3": 0.667,
+     "mae_pos": 2.71,
+     "drivers": 17
+    },
+    "quali": {
+     "spearman": 0.731,
+     "top3": 1.0,
+     "mae_pos": 2.9,
+     "drivers": 20
+    },
+    "practice": {
+     "spearman": 0.731,
+     "top3": 0.667,
+     "mae_pos": 3.0,
+     "drivers": 20
+    }
+   }
+  },
+  {
+   "meeting_key": 1268,
+   "name": "Italian Grand Prix",
+   "year": 2025,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.763,
+     "top3": 1.0,
+     "mae_pos": 2.53,
+     "drivers": 19
+    },
+    "long_run": {
+     "spearman": 0.28,
+     "top3": 1.0,
+     "mae_pos": 3.85,
+     "drivers": 13
+    },
+    "quali": {
+     "spearman": 0.763,
+     "top3": 1.0,
+     "mae_pos": 2.53,
+     "drivers": 19
+    },
+    "practice": {
+     "spearman": 0.751,
+     "top3": 0.667,
+     "mae_pos": 2.84,
+     "drivers": 19
+    }
+   }
+  },
+  {
+   "meeting_key": 1269,
+   "name": "Azerbaijan Grand Prix",
+   "year": 2025,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.252,
+     "top3": 0.333,
+     "mae_pos": 3.5,
+     "drivers": 12
+    },
+    "long_run": null,
+    "quali": null,
+    "practice": {
+     "spearman": 0.702,
+     "top3": 0.0,
+     "mae_pos": 3.58,
+     "drivers": 19
+    }
+   }
+  },
+  {
+   "meeting_key": 1270,
+   "name": "Singapore Grand Prix",
+   "year": 2025,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.893,
+     "top3": 0.667,
+     "mae_pos": 2.0,
+     "drivers": 20
+    },
+    "long_run": null,
+    "quali": {
+     "spearman": 0.893,
+     "top3": 0.667,
+     "mae_pos": 2.0,
+     "drivers": 20
+    },
+    "practice": {
+     "spearman": 0.762,
+     "top3": 0.667,
+     "mae_pos": 3.1,
+     "drivers": 20
+    }
+   }
+  },
+  {
+   "meeting_key": 1271,
+   "name": "United States Grand Prix",
+   "year": 2025,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Sprint"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.659,
+     "top3": 1.0,
+     "mae_pos": 3.33,
+     "drivers": 18
+    },
+    "long_run": {
+     "spearman": 0.726,
+     "top3": 0.667,
+     "mae_pos": 2.75,
+     "drivers": 16
+    },
+    "quali": {
+     "spearman": 0.659,
+     "top3": 1.0,
+     "mae_pos": 3.33,
+     "drivers": 18
+    },
+    "practice": {
+     "spearman": 0.198,
+     "top3": 0.333,
+     "mae_pos": 5.47,
+     "drivers": 19
+    }
+   }
+  },
+  {
+   "meeting_key": 1272,
+   "name": "Mexico City Grand Prix",
+   "year": 2025,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.791,
+     "top3": 1.0,
+     "mae_pos": 2.53,
+     "drivers": 19
+    },
+    "long_run": {
+     "spearman": 0.529,
+     "top3": 0.333,
+     "mae_pos": 2.93,
+     "drivers": 15
+    },
+    "quali": {
+     "spearman": 0.791,
+     "top3": 1.0,
+     "mae_pos": 2.53,
+     "drivers": 19
+    },
+    "practice": {
+     "spearman": 0.767,
+     "top3": 0.667,
+     "mae_pos": 2.63,
+     "drivers": 19
+    }
+   }
+  },
+  {
+   "meeting_key": 1273,
+   "name": "S\u00e3o Paulo Grand Prix",
+   "year": 2025,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Sprint"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.391,
+     "top3": 0.0,
+     "mae_pos": 4.44,
+     "drivers": 18
+    },
+    "long_run": {
+     "spearman": 0.598,
+     "top3": 0.333,
+     "mae_pos": 3.65,
+     "drivers": 17
+    },
+    "quali": {
+     "spearman": 0.391,
+     "top3": 0.0,
+     "mae_pos": 4.44,
+     "drivers": 18
+    },
+    "practice": {
+     "spearman": 0.243,
+     "top3": 0.333,
+     "mae_pos": 5.11,
+     "drivers": 18
+    }
+   }
+  },
+  {
+   "meeting_key": 1274,
+   "name": "Las Vegas Grand Prix",
+   "year": 2025,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.494,
+     "top3": 0.333,
+     "mae_pos": 4.22,
+     "drivers": 18
+    },
+    "long_run": null,
+    "quali": {
+     "spearman": 0.494,
+     "top3": 0.333,
+     "mae_pos": 4.22,
+     "drivers": 18
+    },
+    "practice": {
+     "spearman": 0.393,
+     "top3": 0.333,
+     "mae_pos": 4.67,
+     "drivers": 18
+    }
+   }
+  },
+  {
+   "meeting_key": 1275,
+   "name": "Qatar Grand Prix",
+   "year": 2025,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Sprint"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.73,
+     "top3": 1.0,
+     "mae_pos": 2.84,
+     "drivers": 19
+    },
+    "long_run": {
+     "spearman": 0.596,
+     "top3": 0.667,
+     "mae_pos": 3.79,
+     "drivers": 19
+    },
+    "quali": {
+     "spearman": 0.73,
+     "top3": 1.0,
+     "mae_pos": 2.84,
+     "drivers": 19
+    },
+    "practice": {
+     "spearman": 0.804,
+     "top3": 0.667,
+     "mae_pos": 2.63,
+     "drivers": 19
+    }
+   }
+  },
+  {
+   "meeting_key": 1276,
+   "name": "Abu Dhabi Grand Prix",
+   "year": 2025,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.356,
+     "top3": 0.667,
+     "mae_pos": 5.2,
+     "drivers": 20
+    },
+    "long_run": {
+     "spearman": 0.247,
+     "top3": 0.667,
+     "mae_pos": 3.23,
+     "drivers": 13
+    },
+    "quali": {
+     "spearman": 0.356,
+     "top3": 0.667,
+     "mae_pos": 5.2,
+     "drivers": 20
+    },
+    "practice": {
+     "spearman": 0.436,
+     "top3": 0.667,
+     "mae_pos": 5.0,
+     "drivers": 20
+    }
+   }
+  },
+  {
+   "meeting_key": 1277,
+   "name": "British Grand Prix",
+   "year": 2025,
+   "wet": true,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.393,
+     "top3": 0.667,
+     "mae_pos": 3.6,
+     "drivers": 15
+    },
+    "long_run": {
+     "spearman": 0.029,
+     "top3": 0.667,
+     "mae_pos": 1.67,
+     "drivers": 6
+    },
+    "quali": {
+     "spearman": 0.393,
+     "top3": 0.667,
+     "mae_pos": 3.6,
+     "drivers": 15
+    },
+    "practice": {
+     "spearman": 0.136,
+     "top3": 0.333,
+     "mae_pos": 4.8,
+     "drivers": 15
+    }
+   }
+  },
+  {
+   "meeting_key": 1279,
+   "name": "Australian Grand Prix",
+   "year": 2026,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.965,
+     "top3": 1.0,
+     "mae_pos": 0.88,
+     "drivers": 16
+    },
+    "long_run": {
+     "spearman": 0.821,
+     "top3": 0.667,
+     "mae_pos": 0.86,
+     "drivers": 7
+    },
+    "quali": {
+     "spearman": 0.965,
+     "top3": 1.0,
+     "mae_pos": 0.88,
+     "drivers": 16
+    },
+    "practice": {
+     "spearman": 0.967,
+     "top3": 0.667,
+     "mae_pos": 1.05,
+     "drivers": 19
+    }
+   }
+  },
+  {
+   "meeting_key": 1280,
+   "name": "Chinese Grand Prix",
+   "year": 2026,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Sprint"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.936,
+     "top3": 0.667,
+     "mae_pos": 1.41,
+     "drivers": 17
+    },
+    "long_run": {
+     "spearman": 0.799,
+     "top3": 1.0,
+     "mae_pos": 2.0,
+     "drivers": 17
+    },
+    "quali": {
+     "spearman": 0.936,
+     "top3": 0.667,
+     "mae_pos": 1.41,
+     "drivers": 17
+    },
+    "practice": {
+     "spearman": 0.934,
+     "top3": 1.0,
+     "mae_pos": 1.18,
+     "drivers": 17
+    }
+   }
+  },
+  {
+   "meeting_key": 1281,
+   "name": "Japanese Grand Prix",
+   "year": 2026,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.92,
+     "top3": 0.667,
+     "mae_pos": 1.73,
+     "drivers": 22
+    },
+    "long_run": {
+     "spearman": 0.483,
+     "top3": 0.333,
+     "mae_pos": 2.83,
+     "drivers": 12
+    },
+    "quali": {
+     "spearman": 0.92,
+     "top3": 0.667,
+     "mae_pos": 1.73,
+     "drivers": 22
+    },
+    "practice": {
+     "spearman": 0.878,
+     "top3": 0.667,
+     "mae_pos": 2.55,
+     "drivers": 22
+    }
+   }
+  },
+  {
+   "meeting_key": 1284,
+   "name": "Miami Grand Prix",
+   "year": 2026,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Sprint"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.915,
+     "top3": 0.667,
+     "mae_pos": 1.44,
+     "drivers": 18
+    },
+    "long_run": {
+     "spearman": 0.907,
+     "top3": 0.667,
+     "mae_pos": 1.53,
+     "drivers": 17
+    },
+    "quali": {
+     "spearman": 0.915,
+     "top3": 0.667,
+     "mae_pos": 1.44,
+     "drivers": 18
+    },
+    "practice": {
+     "spearman": 0.893,
+     "top3": 0.333,
+     "mae_pos": 1.89,
+     "drivers": 18
+    }
+   }
+  },
+  {
+   "meeting_key": 1285,
+   "name": "Canadian Grand Prix",
+   "year": 2026,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Sprint"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.896,
+     "top3": 0.333,
+     "mae_pos": 2.2,
+     "drivers": 20
+    },
+    "long_run": {
+     "spearman": 0.917,
+     "top3": 0.333,
+     "mae_pos": 1.9,
+     "drivers": 20
+    },
+    "quali": {
+     "spearman": 0.896,
+     "top3": 0.333,
+     "mae_pos": 2.2,
+     "drivers": 20
+    },
+    "practice": {
+     "spearman": 0.788,
+     "top3": 0.667,
+     "mae_pos": 2.84,
+     "drivers": 19
+    }
+   }
+  },
+  {
+   "meeting_key": 1286,
+   "name": "Monaco Grand Prix",
+   "year": 2026,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.892,
+     "top3": 1.0,
+     "mae_pos": 1.81,
+     "drivers": 21
+    },
+    "long_run": null,
+    "quali": {
+     "spearman": 0.892,
+     "top3": 1.0,
+     "mae_pos": 1.81,
+     "drivers": 21
+    },
+    "practice": {
+     "spearman": 0.768,
+     "top3": 1.0,
+     "mae_pos": 3.05,
+     "drivers": 21
+    }
+   }
+  },
+  {
+   "meeting_key": 1287,
+   "name": "Barcelona Grand Prix",
+   "year": 2026,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.934,
+     "top3": 0.667,
+     "mae_pos": 1.62,
+     "drivers": 21
+    },
+    "long_run": {
+     "spearman": 0.864,
+     "top3": 1.0,
+     "mae_pos": 1.27,
+     "drivers": 11
+    },
+    "quali": {
+     "spearman": 0.934,
+     "top3": 0.667,
+     "mae_pos": 1.62,
+     "drivers": 21
+    },
+    "practice": {
+     "spearman": 0.871,
+     "top3": 0.0,
+     "mae_pos": 2.48,
+     "drivers": 21
+    }
+   }
+  },
+  {
+   "meeting_key": 1288,
+   "name": "Austrian Grand Prix",
+   "year": 2026,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.949,
+     "top3": 0.333,
+     "mae_pos": 1.4,
+     "drivers": 20
+    },
+    "long_run": {
+     "spearman": 0.38,
+     "top3": 0.333,
+     "mae_pos": 3.43,
+     "drivers": 14
+    },
+    "quali": {
+     "spearman": 0.949,
+     "top3": 0.333,
+     "mae_pos": 1.4,
+     "drivers": 20
+    },
+    "practice": {
+     "spearman": 0.971,
+     "top3": 0.667,
+     "mae_pos": 0.9,
+     "drivers": 20
+    }
+   }
+  },
+  {
+   "meeting_key": 1289,
+   "name": "British Grand Prix",
+   "year": 2026,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Sprint"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.945,
+     "top3": 1.0,
+     "mae_pos": 1.64,
+     "drivers": 22
+    },
+    "long_run": {
+     "spearman": 0.933,
+     "top3": 0.667,
+     "mae_pos": 1.73,
+     "drivers": 22
+    },
+    "quali": {
+     "spearman": 0.945,
+     "top3": 1.0,
+     "mae_pos": 1.64,
+     "drivers": 22
+    },
+    "practice": {
+     "spearman": 0.916,
+     "top3": 1.0,
+     "mae_pos": 1.91,
+     "drivers": 22
+    }
+   }
+  },
+  {
+   "meeting_key": 1290,
+   "name": "Belgian Grand Prix",
+   "year": 2026,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.944,
+     "top3": 0.333,
+     "mae_pos": 1.4,
+     "drivers": 20
+    },
+    "long_run": null,
+    "quali": {
+     "spearman": 0.944,
+     "top3": 0.333,
+     "mae_pos": 1.4,
+     "drivers": 20
+    },
+    "practice": {
+     "spearman": 0.917,
+     "top3": 0.333,
+     "mae_pos": 1.6,
+     "drivers": 20
+    }
+   }
+  },
+  {
+   "meeting_key": 1291,
+   "name": "Hungarian Grand Prix",
+   "year": 2026,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.954,
+     "top3": 1.0,
+     "mae_pos": 1.0,
+     "drivers": 22
+    },
+    "long_run": {
+     "spearman": 0.287,
+     "top3": 0.667,
+     "mae_pos": 4.94,
+     "drivers": 17
+    },
+    "quali": {
+     "spearman": 0.954,
+     "top3": 1.0,
+     "mae_pos": 1.0,
+     "drivers": 22
+    },
+    "practice": {
+     "spearman": 0.948,
+     "top3": 0.667,
+     "mae_pos": 1.27,
+     "drivers": 22
+    }
+   }
+  },
+  {
+   "meeting_key": 1292,
+   "name": "Dutch Grand Prix",
+   "year": 2026,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Sprint"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.922,
+     "top3": 0.667,
+     "mae_pos": 2.0,
+     "drivers": 20
+    },
+    "long_run": {
+     "spearman": 0.965,
+     "top3": 1.0,
+     "mae_pos": 1.05,
+     "drivers": 19
+    },
+    "quali": {
+     "spearman": 0.922,
+     "top3": 0.667,
+     "mae_pos": 2.0,
+     "drivers": 20
+    },
+    "practice": {
+     "spearman": 0.907,
+     "top3": 0.667,
+     "mae_pos": 1.7,
+     "drivers": 20
+    }
+   }
+  },
+  {
+   "meeting_key": 1293,
+   "name": "Italian Grand Prix",
+   "year": 2026,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.899,
+     "top3": 0.667,
+     "mae_pos": 2.1,
+     "drivers": 21
+    },
+    "long_run": {
+     "spearman": 0.587,
+     "top3": 0.333,
+     "mae_pos": 2.86,
+     "drivers": 14
+    },
+    "quali": {
+     "spearman": 0.899,
+     "top3": 0.667,
+     "mae_pos": 2.1,
+     "drivers": 21
+    },
+    "practice": {
+     "spearman": 0.904,
+     "top3": 0.667,
+     "mae_pos": 2.1,
+     "drivers": 21
+    }
+   }
+  },
+  {
+   "meeting_key": 1294,
+   "name": "Spanish Grand Prix",
+   "year": 2026,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.961,
+     "top3": 1.0,
+     "mae_pos": 1.0,
+     "drivers": 20
+    },
+    "long_run": null,
+    "quali": {
+     "spearman": 0.961,
+     "top3": 1.0,
+     "mae_pos": 1.0,
+     "drivers": 20
+    },
+    "practice": {
+     "spearman": 0.904,
+     "top3": 0.333,
+     "mae_pos": 2.0,
+     "drivers": 21
+    }
+   }
+  },
+  {
+   "meeting_key": 1295,
+   "name": "Azerbaijan Grand Prix",
+   "year": 2026,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.87,
+     "top3": 0.333,
+     "mae_pos": 2.0,
+     "drivers": 21
+    },
+    "long_run": null,
+    "quali": {
+     "spearman": 0.87,
+     "top3": 0.333,
+     "mae_pos": 2.0,
+     "drivers": 21
+    },
+    "practice": {
+     "spearman": 0.91,
+     "top3": 0.667,
+     "mae_pos": 2.0,
+     "drivers": 21
+    }
+   }
+  },
+  {
+   "meeting_key": 1296,
+   "name": "Singapore Grand Prix",
+   "year": 2026,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Sprint"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.838,
+     "top3": 0.667,
+     "mae_pos": 2.38,
+     "drivers": 21
+    },
+    "long_run": null,
+    "quali": {
+     "spearman": 0.838,
+     "top3": 0.667,
+     "mae_pos": 2.38,
+     "drivers": 21
+    },
+    "practice": {
+     "spearman": 0.839,
+     "top3": 0.333,
+     "mae_pos": 2.29,
+     "drivers": 21
+    }
+   }
+  },
+  {
+   "meeting_key": 1297,
+   "name": "United States Grand Prix",
+   "year": 2026,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.912,
+     "top3": 0.667,
+     "mae_pos": 2.0,
+     "drivers": 22
+    },
+    "long_run": {
+     "spearman": 0.938,
+     "top3": 0.667,
+     "mae_pos": 1.38,
+     "drivers": 16
+    },
+    "quali": {
+     "spearman": 0.912,
+     "top3": 0.667,
+     "mae_pos": 2.0,
+     "drivers": 22
+    },
+    "practice": {
+     "spearman": 0.922,
+     "top3": 0.333,
+     "mae_pos": 2.0,
+     "drivers": 22
+    }
+   }
+  },
+  {
+   "meeting_key": 1298,
+   "name": "Mexico City Grand Prix",
+   "year": 2026,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.943,
+     "top3": 0.667,
+     "mae_pos": 1.3,
+     "drivers": 20
+    },
+    "long_run": {
+     "spearman": 0.899,
+     "top3": 0.667,
+     "mae_pos": 1.29,
+     "drivers": 14
+    },
+    "quali": {
+     "spearman": 0.943,
+     "top3": 0.667,
+     "mae_pos": 1.3,
+     "drivers": 20
+    },
+    "practice": {
+     "spearman": 0.89,
+     "top3": 0.333,
+     "mae_pos": 2.0,
+     "drivers": 20
+    }
+   }
+  },
+  {
+   "meeting_key": 1299,
+   "name": "S\u00e3o Paulo Grand Prix",
+   "year": 2026,
+   "wet": true,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.548,
+     "top3": 0.333,
+     "mae_pos": 4.67,
+     "drivers": 21
+    },
+    "long_run": {
+     "spearman": 0.789,
+     "top3": 0.333,
+     "mae_pos": 2.44,
+     "drivers": 18
+    },
+    "quali": {
+     "spearman": 0.548,
+     "top3": 0.333,
+     "mae_pos": 4.67,
+     "drivers": 21
+    },
+    "practice": {
+     "spearman": 0.86,
+     "top3": 0.333,
+     "mae_pos": 2.38,
+     "drivers": 21
+    }
+   }
+  },
+  {
+   "meeting_key": 1300,
+   "name": "Las Vegas Grand Prix",
+   "year": 2026,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.777,
+     "top3": 0.0,
+     "mae_pos": 3.24,
+     "drivers": 21
+    },
+    "long_run": {
+     "spearman": 0.691,
+     "top3": 0.667,
+     "mae_pos": 2.0,
+     "drivers": 11
+    },
+    "quali": {
+     "spearman": 0.777,
+     "top3": 0.0,
+     "mae_pos": 3.24,
+     "drivers": 21
+    },
+    "practice": {
+     "spearman": 0.755,
+     "top3": 0.333,
+     "mae_pos": 2.95,
+     "drivers": 21
+    }
+   }
+  },
+  {
+   "meeting_key": 1301,
+   "name": "Qatar Grand Prix",
+   "year": 2026,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.948,
+     "top3": 0.333,
+     "mae_pos": 1.52,
+     "drivers": 21
+    },
+    "long_run": {
+     "spearman": 0.908,
+     "top3": 0.667,
+     "mae_pos": 1.29,
+     "drivers": 14
+    },
+    "quali": {
+     "spearman": 0.948,
+     "top3": 0.333,
+     "mae_pos": 1.52,
+     "drivers": 21
+    },
+    "practice": {
+     "spearman": 0.943,
+     "top3": 0.333,
+     "mae_pos": 1.81,
+     "drivers": 21
+    }
+   }
+  },
+  {
+   "meeting_key": 1308,
+   "name": "Bahrain Grand Prix",
+   "year": 2026,
+   "wet": false,
+   "sessions": [
+    "Practice 1",
+    "Practice 2",
+    "Practice 3"
+   ],
+   "metrics": {
+    "model": {
+     "spearman": 0.861,
+     "top3": 0.333,
+     "mae_pos": 2.38,
+     "drivers": 21
+    },
+    "long_run": {
+     "spearman": 0.826,
+     "top3": 0.667,
+     "mae_pos": 2.12,
+     "drivers": 16
+    },
+    "quali": {
+     "spearman": 0.861,
+     "top3": 0.333,
+     "mae_pos": 2.38,
+     "drivers": 21
+    },
+    "practice": {
+     "spearman": 0.895,
+     "top3": 0.667,
+     "mae_pos": 2.1,
+     "drivers": 21
+    }
+   }
+  }
+ ]
+}

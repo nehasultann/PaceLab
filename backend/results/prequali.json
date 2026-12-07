@@ -1,0 +1,30 @@
+{
+ "chosen_practice_weight": 0.75,
+ "curve": [
+  {
+   "practice_weight": 0.0,
+   "train": 0.519,
+   "test": 0.651
+  },
+  {
+   "practice_weight": 0.25,
+   "train": 0.593,
+   "test": 0.731
+  },
+  {
+   "practice_weight": 0.5,
+   "train": 0.602,
+   "test": 0.759
+  },
+  {
+   "practice_weight": 0.75,
+   "train": 0.604,
+   "test": 0.776
+  },
+  {
+   "practice_weight": 1.0,
+   "train": 0.571,
+   "test": 0.765
+  }
+ ]
+}

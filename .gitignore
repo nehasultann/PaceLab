@@ -1,0 +1,14 @@
+node_modules/
+.next/
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+backend/cache/
+next-env.d.ts
+*.tsbuildinfo
+.env*
+.DS_Store
+*.log
+.vscode/
+.idea/

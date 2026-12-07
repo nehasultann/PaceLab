@@ -1,0 +1,175 @@
+{
+ "season": 2027,
+ "based_on": 2026,
+ "window": 6,
+ "method": "late",
+ "method_scores_stable": {
+  "late": 0.788,
+  "full": 0.781
+ },
+ "validation": [
+  {
+   "from": 2023,
+   "to": 2024,
+   "regulation_change": false,
+   "late": {
+    "spearman": 0.794,
+    "top_team_right": true,
+    "teams": 10
+   },
+   "full": {
+    "spearman": 0.83,
+    "top_team_right": true,
+    "teams": 10
+   }
+  },
+  {
+   "from": 2024,
+   "to": 2025,
+   "regulation_change": false,
+   "late": {
+    "spearman": 0.782,
+    "top_team_right": false,
+    "teams": 10
+   },
+   "full": {
+    "spearman": 0.733,
+    "top_team_right": false,
+    "teams": 10
+   }
+  },
+  {
+   "from": 2025,
+   "to": 2026,
+   "regulation_change": true,
+   "late": {
+    "spearman": 0.539,
+    "top_team_right": false,
+    "teams": 10
+   },
+   "full": {
+    "spearman": 0.636,
+    "top_team_right": false,
+    "teams": 10
+   }
+  }
+ ],
+ "outlook": [
+  {
+   "team": "Ferrari",
+   "color": "#ED1131",
+   "gap_pct": 0.113,
+   "se": 0.052,
+   "late_gap_pct": 0.113,
+   "full_gap_pct": 0.2,
+   "trend_pct": -0.087,
+   "races": 21
+  },
+  {
+   "team": "Mercedes",
+   "color": "#00D7B6",
+   "gap_pct": 0.241,
+   "se": 0.084,
+   "late_gap_pct": 0.241,
+   "full_gap_pct": 0.134,
+   "trend_pct": 0.107,
+   "races": 21
+  },
+  {
+   "team": "Red Bull Racing",
+   "color": "#4781D7",
+   "gap_pct": 0.318,
+   "se": 0.099,
+   "late_gap_pct": 0.318,
+   "full_gap_pct": 0.578,
+   "trend_pct": -0.26,
+   "races": 21
+  },
+  {
+   "team": "McLaren",
+   "color": "#F47600",
+   "gap_pct": 0.449,
+   "se": 0.182,
+   "late_gap_pct": 0.449,
+   "full_gap_pct": 0.551,
+   "trend_pct": -0.102,
+   "races": 20
+  },
+  {
+   "team": "Racing Bulls",
+   "color": "#6C98FF",
+   "gap_pct": 1.35,
+   "se": 0.129,
+   "late_gap_pct": 1.35,
+   "full_gap_pct": 1.788,
+   "trend_pct": -0.438,
+   "races": 21
+  },
+  {
+   "team": "Sauber / Audi",
+   "color": "#F50537",
+   "gap_pct": 1.517,
+   "se": 0.243,
+   "late_gap_pct": 1.517,
+   "full_gap_pct": 1.872,
+   "trend_pct": -0.355,
+   "races": 21
+  },
+  {
+   "team": "Alpine",
+   "color": "#00A1E8",
+   "gap_pct": 1.572,
+   "se": 0.244,
+   "late_gap_pct": 1.572,
+   "full_gap_pct": 1.762,
+   "trend_pct": -0.19,
+   "races": 21
+  },
+  {
+   "team": "Haas F1 Team",
+   "color": "#9C9FA2",
+   "gap_pct": 1.92,
+   "se": 0.165,
+   "late_gap_pct": 1.92,
+   "full_gap_pct": 2.302,
+   "trend_pct": -0.382,
+   "races": 21
+  },
+  {
+   "team": "Williams",
+   "color": "#1868DB",
+   "gap_pct": 1.969,
+   "se": 0.333,
+   "late_gap_pct": 1.969,
+   "full_gap_pct": 2.453,
+   "trend_pct": -0.484,
+   "races": 21
+  },
+  {
+   "team": "Aston Martin",
+   "color": "#229971",
+   "gap_pct": 2.649,
+   "se": 0.464,
+   "late_gap_pct": 2.649,
+   "full_gap_pct": 3.907,
+   "trend_pct": -1.258,
+   "races": 20
+  },
+  {
+   "team": "Cadillac",
+   "color": "#909090",
+   "gap_pct": 3.469,
+   "se": 0.31,
+   "late_gap_pct": 3.469,
+   "full_gap_pct": 3.994,
+   "trend_pct": -0.525,
+   "races": 20
+  }
+ ],
+ "too_close": [
+  "Ferrari",
+  "Mercedes",
+  "Red Bull Racing",
+  "McLaren"
+ ]
+}

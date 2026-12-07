@@ -1,0 +1,51 @@
+{
+ "threshold": 3,
+ "train 2023-2024": {
+  "long_runs": {
+   "drivers": 488,
+   "corr": 0.404,
+   "strong_signals": 207,
+   "strong_right_direction": 0.594,
+   "avg_positions_moved_when_signal_up": 1.87,
+   "avg_positions_moved_when_signal_down": -1.38,
+   "share_gaining_overall": 0.488
+  },
+  "practice": {
+   "drivers": 488,
+   "corr": 0.22,
+   "strong_signals": 203,
+   "strong_right_direction": 0.498,
+   "avg_positions_moved_when_signal_up": 0.9,
+   "avg_positions_moved_when_signal_down": -0.91,
+   "share_gaining_overall": 0.488
+  },
+  "shuffled": {
+   "corr": 0.246,
+   "strong_right_direction": 0.477
+  }
+ },
+ "test 2025-2026": {
+  "long_runs": {
+   "drivers": 513,
+   "corr": 0.465,
+   "strong_signals": 218,
+   "strong_right_direction": 0.647,
+   "avg_positions_moved_when_signal_up": 2.09,
+   "avg_positions_moved_when_signal_down": -1.78,
+   "share_gaining_overall": 0.476
+  },
+  "practice": {
+   "drivers": 512,
+   "corr": 0.454,
+   "strong_signals": 161,
+   "strong_right_direction": 0.671,
+   "avg_positions_moved_when_signal_up": 2.33,
+   "avg_positions_moved_when_signal_down": -1.79,
+   "share_gaining_overall": 0.476
+  },
+  "shuffled": {
+   "corr": 0.229,
+   "strong_right_direction": 0.489
+  }
+ }
+}
